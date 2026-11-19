@@ -1,0 +1,22 @@
+{
+  "name": "industria360-api",
+  "version": "1.0.0",
+  "description": "API REST do INDUSTRIA360 (Node.js + Express + MySQL)",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:criar": "node scripts/criar-banco.js"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "dependencies": {
+    "bcryptjs": "2.4.3",
+    "cors": "2.8.5",
+    "dotenv": "16.4.7",
+    "express": "4.21.2",
+    "mysql2": "3.11.5"
+  }
+}
