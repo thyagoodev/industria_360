@@ -122,9 +122,13 @@
           </div>
         }
 
+        @case ('usuarios') { <app-usuarios /> }
+
+        @case ('conta') { <app-minha-conta /> }
+
         @case ('dados') {
           <div class="card">
-            <div class="card-header"><div><div class="card-title">Banco de dados</div><div class="card-subtitle">Os dados ficam salvos no MySQL (banco <code>industria360</code>) e são acessados pela API</div></div></div>
+            <div class="card-header"><div><div class="card-title">Banco de dados</div><div class="card-subtitle">Dados da sua empresa no MySQL (banco <code>industria360</code>), separados das demais empresas</div></div></div>
             <div class="stats">
               @for (s of estatisticas(); track s.rotulo) {
                 <div class="stat"><app-icon [name]="s.icone" [size]="18" /><strong>{{ s.n }}</strong><span>{{ s.rotulo }}</span></div>
@@ -136,11 +140,11 @@
                 <button class="btn" (click)="exportarBackup()" [disabled]="processando()"><app-icon name="download" [size]="16" /> Exportar</button>
               </div>
               <div class="da">
-                <div><strong>Importar backup</strong><span>Substitui todos os dados do banco pelo conteúdo de um backup do INDUSTRIA360.</span></div>
+                <div><strong>Importar backup</strong><span>Substitui os dados da sua empresa pelo conteúdo de um backup do INDUSTRIA360.</span></div>
                 <label class="btn" [class.disabled]="processando()"><app-icon name="upload" [size]="16" /> Importar<input type="file" accept="application/json,.json" hidden [disabled]="processando()" (change)="importarBackup($event)" /></label>
               </div>
               <div class="da danger">
-                <div><strong>Apagar todos os dados</strong><span>Deixa o sistema zerado, como novo. Os usuários de acesso são mantidos.</span></div>
+                <div><strong>Apagar todos os dados</strong><span>Zera os cadastros da sua empresa. A empresa e os usuários são mantidos.</span></div>
                 <button class="btn btn-danger" (click)="apagarTudo()" [disabled]="processando()"><app-icon name="excluir" [size]="16" /> Apagar tudo</button>
               </div>
             </div>

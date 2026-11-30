@@ -13,3 +13,4 @@ export * from './corretiva.service';
 export * from './estoque.service';
 export * from './dados.service';
 export * from './sugestao.service';
+export * from './assinatura.service';

@@ -1,6 +1,6 @@
 <div class="page">
   <app-page-header title="Sugestões" icon="mensagem" subtitle="Relate erros do sistema, proponha melhorias ou deixe sua opinião">
-    @if (auth.ehAdmin()) {
+    @if (svc.podeGerenciar()) {
       <button class="btn" (click)="exportar()" [disabled]="!filtradas().length"><app-icon name="download" [size]="16" /> Exportar CSV</button>
     }
   </app-page-header>
@@ -53,8 +53,8 @@
     <!-- Lista -->
     <section class="lista">
       <div class="lista-head">
-        <h2>{{ auth.ehAdmin() ? 'Todas as mensagens' : 'Minhas mensagens' }}</h2>
-        @if (!auth.ehAdmin()) { <span class="muted small">Acompanhe aqui o status e a resposta da administração.</span> }
+        <h2>{{ auth.donoPlataforma() ? 'Mensagens de todas as empresas' : svc.podeGerenciar() ? 'Todas as mensagens' : 'Minhas mensagens' }}</h2>
+        @if (!svc.podeGerenciar()) { <span class="muted small">Acompanhe aqui o status e a resposta da administração.</span> }
       </div>
 
       <div class="chips">
@@ -64,7 +64,7 @@
         }
       </div>
 
-      @if (auth.ehAdmin()) {
+      @if (svc.podeGerenciar()) {
         <div class="toolbar">
           <div class="search-box">
             <app-icon name="busca" [size]="16" />
@@ -90,6 +90,7 @@
             <div class="i-top">
               <app-badge [value]="s.tipo" />
               <span class="tag"><app-icon name="arquivo" [size]="12" /> {{ s.modulo }}</span>
+              @if (s.empresaNome) { <span class="tag"><app-icon name="fabrica" [size]="12" /> {{ s.empresaNome }}</span> }
               <span class="grow"></span>
               <app-badge [value]="s.status" />
             </div>
@@ -110,7 +111,7 @@
               </div>
             }
 
-            @if (auth.ehAdmin()) {
+            @if (svc.podeGerenciar()) {
               <div class="i-acoes">
                 <select class="select sm" [ngModel]="s.status" (ngModelChange)="alterarStatus(s, $event)" aria-label="Alterar status">
                   @for (st of statusLista; track st) { <option [value]="st">{{ st }}</option> }
@@ -126,7 +127,7 @@
               <app-empty-state icon="busca"><button class="btn btn-sm" (click)="limparFiltros()">Limpar filtros</button></app-empty-state>
             } @else {
               <app-empty-state icon="mensagem" title="Nenhuma mensagem ainda"
-                [message]="auth.ehAdmin() ? 'As sugestões e relatos de erro enviados pelos usuários aparecerão aqui.' : 'Use o formulário para enviar sua primeira sugestão ou relatar um erro.'" />
+                [message]="svc.podeGerenciar() ? 'As sugestões e relatos de erro enviados pelos usuários aparecerão aqui.' : 'Use o formulário para enviar sua primeira sugestão ou relatar um erro.'" />
             }
           </div>
         }

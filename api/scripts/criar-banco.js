@@ -1,18 +1,15 @@
 /**
- * Cria o banco "industria360", as tabelas e os usuários iniciais.
+ * Cria o banco "industria360" e as tabelas.
  * Uso:  npm run db:criar
  * Pode ser executado de novo sem perder dados (só cria o que falta).
+ *
+ * Não cria usuários: a primeira conta é criada pela tela "Cadastrar empresa"
+ * do site — e essa primeira conta passa a ser a dona da plataforma.
  */
 const fs = require('fs');
 const path = require('path');
 const mysql = require('mysql2/promise');
-const bcrypt = require('bcryptjs');
 const { config } = require('../src/db');
-
-const USUARIOS_INICIAIS = [
-  { nome: 'Supervisor de Manutenção', login: 'admin', senha: 'admin123', perfil: 'Administrador' },
-  { nome: 'Planejador de Manutenção', login: 'planejador', senha: 'plan123', perfil: 'Planejamento' },
-];
 
 async function main() {
   if (config.database !== 'industria360') {
@@ -23,16 +20,41 @@ async function main() {
     multipleStatements: true, charset: 'utf8mb4',
   });
   try {
+    // Versão 1 do banco (empresa única, login por usuário) → recria a estrutura
+    const [[antigo]] = await conn.query(
+      `SELECT COUNT(*) AS n FROM information_schema.tables t
+       WHERE t.table_schema = 'industria360' AND t.table_name = 'usuarios'
+         AND NOT EXISTS (SELECT 1 FROM information_schema.columns c
+                         WHERE c.table_schema = 'industria360' AND c.table_name = 'usuarios' AND c.column_name = 'empresa_id')`
+    );
+    if (antigo.n > 0) {
+      console.log('Banco da versão anterior (empresa única) encontrado: recriando a estrutura multiempresa...');
+      await conn.query('DROP DATABASE industria360');
+    }
+
     const sql = fs.readFileSync(path.join(__dirname, '..', 'database', 'schema.sql'), 'utf8');
     await conn.query(sql);
+
+    // Colunas criadas depois da primeira versão de cada tabela
+    // (CREATE TABLE IF NOT EXISTS não altera uma tabela que já existe)
+    const garantirColuna = async (tabela, coluna, definicao) => {
+      const [[{ n }]] = await conn.query(
+        'SELECT COUNT(*) AS n FROM information_schema.columns WHERE table_schema = ? AND table_name = ? AND column_name = ?',
+        ['industria360', tabela, coluna]
+      );
+      if (!n) {
+        await conn.query(`ALTER TABLE industria360.${tabela} ADD COLUMN ${coluna} ${definicao}`);
+        console.log(`Coluna ${tabela}.${coluna} adicionada.`);
+      }
+    };
+    await garantirColuna('faturas', 'informado_em', 'DATETIME(3) NULL AFTER forma_pagamento');
+    await garantirColuna('faturas', 'informado_forma', 'VARCHAR(40) NULL AFTER informado_em');
+    await garantirColuna('faturas', 'informado_obs', 'VARCHAR(255) NULL AFTER informado_forma');
     console.log('Banco e tabelas OK.');
 
-    for (const u of USUARIOS_INICIAIS) {
-      const [existe] = await conn.query('SELECT 1 FROM usuarios WHERE login = ?', [u.login]);
-      if (existe.length) continue;
-      const hash = await bcrypt.hash(u.senha, 10);
-      await conn.query('INSERT INTO usuarios (nome, login, senha_hash, perfil) VALUES (?, ?, ?, ?)', [u.nome, u.login, hash, u.perfil]);
-      console.log(`Usuário criado: ${u.login} / ${u.senha} (${u.perfil})`);
+    const [[{ n }]] = await conn.query('SELECT COUNT(*) AS n FROM industria360.usuarios');
+    if (n === 0) {
+      console.log('Nenhuma conta ainda. Abra o site e use "Cadastrar empresa" para criar a primeira.');
     }
     console.log('Pronto! Agora rode "npm start" para iniciar a API.');
   } finally {

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Industria360 – Roteiro do vídeo de demonstração</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+  * { box-sizing: border-box; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1c2430; font-size: 10.5pt; line-height: 1.45; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 4px; color: #0f2a4a; }
+  .sub { color: #5a6573; font-size: 11pt; margin-bottom: 14px; }
+  h2 { font-size: 14pt; color: #0f2a4a; border-bottom: 2px solid #f59e0b; padding-bottom: 3px; margin: 22px 0 10px; }
+  .resumo { display: flex; gap: 10px; margin: 12px 0 6px; }
+  .resumo div { flex: 1; background: #f3f6fa; border-radius: 6px; padding: 8px 10px; }
+  .resumo b { display: block; font-size: 15pt; color: #0f2a4a; }
+  .resumo span { color: #5a6573; font-size: 9pt; }
+  ul, ol { margin: 4px 0 8px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .cena { border: 1px solid #d5dce5; border-radius: 8px; margin: 0 0 12px; page-break-inside: avoid; overflow: hidden; }
+  .cena-head { background: #0f2a4a; color: #fff; padding: 6px 12px; display: flex; justify-content: space-between; align-items: baseline; }
+  .cena-head strong { font-size: 11.5pt; }
+  .cena-head span { font-size: 9.5pt; color: #ffd27a; }
+  .cena-body { display: flex; }
+  .col { padding: 8px 12px; }
+  .acoes { width: 44%; border-right: 1px solid #e3e8ee; background: #fafbfc; }
+  .fala { width: 56%; }
+  .rot { font-size: 8.5pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8a6200; margin-bottom: 3px; }
+  .fala p { margin: 0; font-style: italic; }
+  .acoes ol { padding-left: 16px; margin: 0; }
+  .btn { background: #e8eef6; border: 1px solid #c4d0de; border-radius: 4px; padding: 0 4px; font-weight: 600; font-style: normal; white-space: nowrap; }
+  .dica { background: #fff7e6; border-left: 4px solid #f59e0b; padding: 7px 10px; margin: 8px 0; border-radius: 0 6px 6px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 9.5pt; }
+  th, td { border: 1px solid #d5dce5; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #f3f6fa; }
+  .quebra { page-break-before: always; }
+  .rodape { color: #8a94a1; font-size: 8.5pt; margin-top: 18px; text-align: center; }
+</style>
+</head>
+<body>
+
+<h1>Industria360 – Roteiro do vídeo</h1>
+<div class="sub">Passo a passo do sistema, cena por cena, com o que clicar e o que falar · novembro de 2026</div>
+
+<div class="resumo">
+  <div><b>~11 min</b><span>duração total do vídeo</span></div>
+  <div><b>15 cenas</b><span>do login aos relatórios</span></div>
+  <div><b>1 história</b><span>a Bomba P-101 do vazamento ao indicador</span></div>
+</div>
+
+<p>O vídeo conta uma história só: a <b>Bomba P-101</b> começa a vazar, o operador abre um chamado, ele vira ordem de serviço, o técnico conserta usando uma peça do estoque e, no fim, tudo aparece nos indicadores. Assim quem assiste entende o sistema inteiro, e não só uma lista de telas.</p>
+
+<h2>Antes de gravar</h2>
+<p><b>Monte os dados de demonstração</b> (uma empresa só para o vídeo):</p>
+<ul>
+  <li>Empresa: <b>Metalúrgica Demonstração Ltda</b>, unidade <b>Planta Joinville</b> (nomes fictícios).</li>
+  <li>Setores: Usinagem, Bombeamento, Utilidades, Montagem.</li>
+  <li>3 técnicos: um mecânico, um eletricista e um de lubrificação.</li>
+  <li>Cerca de 10 equipamentos, incluindo a <b>Bomba centrífuga P-101</b> (setor Bombeamento).</li>
+  <li>Cerca de 8 peças, incluindo <b>Selo mecânico 1½"</b> com saldo 4 e mínimo 2.</li>
+  <li>Algumas OS antigas em status variados (Concluída, Em execução, Aguardando peças) e 2 ou 3 preventivas, uma delas <b>atrasada</b>, para o Dashboard e os Relatórios não ficarem vazios.</li>
+  <li>Em Configurações → Configurações gerais, ligar <b>Exibir aviso "Ambiente de demonstração"</b>.</li>
+</ul>
+<p><b>Prepare o computador:</b></p>
+<ul>
+  <li>Subir a API (<i>pasta api → npm start</i>) e o site (<i>pasta industria360 → npm start</i>) e abrir <b>http://localhost:4200</b>.</li>
+  <li>Navegador em tela cheia (<b>F11</b>), zoom em <b>110% a 125%</b> para as letras aparecerem bem no vídeo.</li>
+  <li>Fechar WhatsApp, e-mail e qualquer coisa que mostre notificação. Esconder favoritos do navegador.</li>
+  <li>Escolher um tema (claro ou escuro) e usar o mesmo do começo ao fim.</li>
+</ul>
+<div class="dica"><b>Dica:</b> grave a <b>tela</b> e a <b>narração</b> separadas. Primeiro grave só os cliques, com calma. Depois grave a voz lendo este roteiro e junte as duas no editor. Fica muito mais profissional e dá para errar sem refazer tudo.</div>
+
+<h2>As cenas</h2>
+
+<div class="cena"><div class="cena-head"><strong>Cena 1 · Abertura</strong><span>0:00 – 0:30 · tela de login</span></div>
+<div class="cena-body"><div class="col acoes"><div class="rot">Na tela</div><ol>
+<li>Mostrar a tela de login parada por 3 segundos.</li>
+<li>Passar o mouse devagar sobre o logo e o título.</li></ol></div>
+<div class="col fala"><div class="rot">Narração</div><p>"Toda hora de máquina parada custa caro para uma indústria. E, na maioria das fábricas, a manutenção ainda é controlada por planilhas, cadernos e mensagens. Este é o Industria360: um sistema de gestão de manutenção industrial que roda direto no navegador e mostra, em tempo real, o que está parado, por quê e quem está resolvendo. Vamos ver como ele funciona do começo ao fim."</p></div></div></div>
+
+<div class="cena"><div class="cena-head"><strong>Cena 2 · Cadastro da empresa</strong><span>0:30 – 1:15 · tela Cadastrar empresa</span></div>
+<div class="cena-body"><div class="col acoes"><div class="rot">Na tela</div><ol>
+<li>Clicar em <span class="btn">Cadastrar empresa</span>.</li>
+<li>Preencher nome da empresa, CNPJ, seu nome, e-mail, senha e confirmação.</li>
+<li>Clicar no <span class="btn">olho</span> para mostrar a senha e de novo para esconder.</li>
+<li>Clicar em <span class="btn">Cadastrar</span>; o sistema já abre o Dashboard.</li></ol></div>
+<div class="col fala"><div class="rot">Narração</div><p>"Para começar não é preciso instalar nada nem esperar uma implantação. A própria empresa se cadastra: nome, CNPJ, e o primeiro usuário, que vira o Administrador. A senha é guardada criptografada, e cada empresa tem seus dados totalmente separados das outras. Pronto: em menos de um minuto já estamos dentro do sistema."</p></div></div></div>
+
+<div class="cena"><div class="cena-head"><strong>Cena 3 · Conhecendo a tela</strong><span>1:15 – 2:00 · topo e menu lateral</span></div>
+<div class="cena-body"><div class="col acoes"><div class="rot">Na tela</div><ol>
+<li>Passar o mouse pelos grupos do menu: Visão geral, Operação, Manutenção, Recursos, Gestão.</li>
+<li>Apontar os números coloridos ao lado dos itens.</li>
+<li>Clicar no <span class="btn">sino</span> e mostrar a lista de alertas; fechar.</li>
+<li>Clicar na <span class="btn">lua/sol</span> para trocar o tema e voltar.</li>
+<li>Clicar no nome do usuário e mostrar o menu (Minha conta, Configurações, Sair).</li></ol></div>
+<div class="col fala"><div class="rot">Narração</div><p>"À esquerda fica o menu, organizado em cinco grupos. Os números coloridos são pendências: OS abertas, chamados aguardando, preventivas vencendo e peças em falta. No topo, o sino reúne os alertas mais urgentes, como chamados críticos e OS atrasadas, e um clique leva direto ao problema. Dá para trocar entre tema claro e escuro, e aqui no nome ficam a conta do usuário e a saída do sistema."</p></div></div></div>
+
+<div class="cena"><div class="cena-head"><strong>Cena 4 · Dashboard</strong><span>2:00 – 2:45 · Dashboard</span></div>
+<div class="cena-body"><div class="col acoes"><div class="rot">Na tela</div><ol>
+<li>Passar pelos 8 cartões de números, da esquerda para a direita.</li>
+<li>Descer até os gráficos: por tipo, por equipamento, por técnico.</li>
+<li>Mostrar a tabela de atividades recentes.</li></ol></div>
+<div class="col fala"><div class="rot">Narração</div><p>"O Dashboard é a fábrica inteira numa tela só. Aqui o gestor vê, logo de manhã, quantos equipamentos estão operando, em manutenção ou parados, quantas OS estão abertas e quantos chamados críticos existem. Os gráficos mostram o equilíbrio entre preventivas e corretivas, quais máquinas mais dão trabalho e a carga de cada técnico."</p></div></div></div>
+
+<div class="cena"><div class="cena-head"><strong>Cena 5 · Configurações</strong><span>2:45 – 3:45 · Configurações</span></div>
+<div class="cena-body"><div class="col acoes"><div class="rot">Na tela</div><ol>
+<li>Aba <span class="btn">Empresa e unidade</span>: mostrar os dados preenchidos.</li>
+<li>Aba <span class="btn">Setores</span>: clicar em <span class="btn">Adicionar</span>, digitar "Pintura" e mostrar as setas <span class="btn">Subir</span>/<span class="btn">Descer</span>.</li>
+<li>Aba <span class="btn">Prioridades</span>: mostrar cor e SLA em horas.</li>
+<li>Aba <span class="btn">Usuários</span>: criar um usuário com perfil Técnico.</li>
+<li>Aba <span class="btn">Dados e backup</span>: apontar o botão <span class="btn">Exportar</span> (não clicar em Apagar tudo!).</li></ol></div>
+<div class="col fala"><div class="rot">Narração</div><p>"Cada fábrica tem seu jeito de trabalhar, e o sistema se adapta. Nas Configurações a empresa define seus setores, categorias e prioridades, inclusive o prazo de atendimento de cada uma. O Administrador cria o acesso de cada pessoa da equipe e, com um clique, exporta um backup completo dos dados."</p></div></div></div>
+
+<div class="cena"><div class="cena-head"><strong>Cena 6 · Equipamentos</strong><span>3:45 – 4:30 · Equipamentos</span></div>
+<div class="cena-body"><div class="col acoes"><div class="rot">Na tela</div><ol>
+<li>Mostrar a lista e clicar no chip <span class="btn">Em operação</span>; clicar de novo para tirar.</li>
+<li>Digitar "P-101" na pesquisa.</li>
+<li>Clicar no <span class="btn">olho</span> da Bomba P-101 e mostrar os detalhes.</li>
+<li>Fechar, clicar em <span class="btn">Novo equipamento</span>, mostrar o formulário e clicar em <span class="btn">Cancelar</span>.</li></ol></div>
+<div class="col fala"><div class="rot">Narração</div><p>"Aqui ficam todos os ativos da fábrica: código, fabricante, modelo, número de série, setor e localização, além da última e da próxima manutenção. Os filtros e a pesquisa encontram qualquer máquina em segundos. Esta é a Bomba P-101, que vai ser a protagonista da nossa história."</p></div></div></div>
+
+<div class="cena"><div class="cena-head"><strong>Cena 7 · Técnicos</strong><span>4:30 – 5:00 · Técnicos</span></div>
+<div class="cena-body"><div class="col acoes"><div class="rot">Na tela</div><ol>
+<li>Mostrar a visão em cartões.</li>
+<li>Clicar no botão <span class="btn">Tabela</span> e apontar a coluna "OS abertas".</li></ol></div>
+<div class="col fala"><div class="rot">Narração</div><p>"Em Técnicos fica a equipe de manutenção, com especialidade, setor, contato e situação. Na tabela, o supervisor vê quantas OS cada técnico tem em aberto e distribui o trabalho de forma justa."</p></div></div></div>
+
+<div class="cena"><div class="cena-head"><strong>Cena 8 · O problema: abrindo um chamado</strong><span>5:00 – 5:45 · Chamados</span></div>
+<div class="cena-body"><div class="col acoes"><div class="rot">Na tela</div><ol>
+<li>Clicar em <span class="btn">Abrir chamado</span>.</li>
+<li>Solicitante: "João – Operador". Equipamento: Bomba P-101. Categoria: Mecânica.</li>
+<li>Escolher a prioridade <b>Alta</b>.</li>
+<li>Descrição: "Vazamento no selo da bomba, poça de óleo embaixo".</li>
+<li>Clicar em <span class="btn">Registrar chamado</span> e mostrar o protocolo gerado.</li></ol></div>
+<div class="col fala"><div class="rot">Narração</div><p>"Oito da manhã: o operador percebe um vazamento na Bomba P-101. Em vez de mandar mensagem ou procurar alguém, ele abre um chamado. Escolhe a máquina, a prioridade e descreve o problema. O protocolo, a data e a hora são gerados automaticamente. A partir daqui, nada se perde."</p></div></div></div>
+
+<div class="cena"><div class="cena-head"><strong>Cena 9 · Do chamado à ordem de serviço</strong><span>5:45 – 6:45 · Chamados → Ordens de Serviço</span></div>
+<div class="cena-body"><div class="col acoes"><div class="rot">Na tela</div><ol>
+<li>No chamado criado, clicar na <span class="btn">lupa</span> (Colocar em análise).</li>
+<li>Clicar no ícone <span class="btn">Converter em OS</span>.</li>
+<li>Escolher tipo Corretiva, o técnico mecânico e o prazo; clicar em <span class="btn">Gerar ordem de serviço</span>.</li>
+<li>Clicar no número da OS para abrir a tela de Ordens de Serviço.</li>
+<li>Clicar no <span class="btn">play</span> (Iniciar execução).</li></ol></div>
+<div class="col fala"><div class="rot">Narração</div><p>"O supervisor coloca o chamado em análise e, com um clique, transforma ele numa ordem de serviço: escolhe o técnico, o tipo de manutenção e o prazo. Chamado e OS ficam ligados: quem abriu o chamado consegue acompanhar tudo. O técnico recebe a OS e clica em iniciar execução. Cada mudança fica registrada no histórico, com data e responsável."</p></div></div></div>
+
+<div class="cena"><div class="cena-head"><strong>Cena 10 · Usando uma peça do estoque</strong><span>6:45 – 7:30 · Estoque e Peças</span></div>
+<div class="cena-body"><div class="col acoes"><div class="rot">Na tela</div><ol>
+<li>Procurar "Selo mecânico".</li>
+<li>Clicar na <span class="btn">seta para cima</span> (Saída).</li>
+<li>Quantidade 1, OS relacionada: a OS da P-101, motivo "Troca do selo".</li>
+<li>Clicar em <span class="btn">Confirmar movimentação</span>.</li>
+<li>Abrir o <span class="btn">Histórico de movimentações</span> da peça.</li></ol></div>
+<div class="col fala"><div class="rot">Narração</div><p>"O diagnóstico é um selo mecânico gasto. O técnico dá baixa da peça no estoque, ligada à ordem de serviço. Assim a empresa sabe exatamente onde cada peça foi usada. Quando o saldo fica abaixo do mínimo, o sistema avisa no menu, e o almoxarifado compra antes de faltar."</p></div></div></div>
+
+<div class="cena"><div class="cena-head"><strong>Cena 11 · Registrando o conserto</strong><span>7:30 – 8:30 · Corretiva → Ordens de Serviço</span></div>
+<div class="cena-body"><div class="col acoes"><div class="rot">Na tela</div><ol>
+<li>Em Manutenção Corretiva, achar a falha da P-101 (ou clicar em <span class="btn">Registrar falha</span>).</li>
+<li>Clicar em <span class="btn">Registrar andamento</span>: etapa Concluída, 3 horas de parada, causa "Desgaste do selo", solução "Troca do selo mecânico".</li>
+<li>Abrir <span class="btn">Detalhes e linha do tempo</span>.</li>
+<li>Voltar em Ordens de Serviço e clicar no <span class="btn">✓</span> (Concluir) da OS.</li></ol></div>
+<div class="col fala"><div class="rot">Narração</div><p>"Na Manutenção Corretiva o técnico registra o que realmente aconteceu: a causa, a solução e quanto tempo a máquina ficou parada. É essa informação que vira inteligência para a fábrica. Por fim, ele conclui a OS. Do vazamento até a máquina voltar a funcionar, cada passo ficou registrado."</p></div></div></div>
+
+<div class="cena"><div class="cena-head"><strong>Cena 12 · Prevenir é melhor: preventivas</strong><span>8:30 – 9:15 · Manutenção Preventiva</span></div>
+<div class="cena-body"><div class="col acoes"><div class="rot">Na tela</div><ol>
+<li>Clicar no cartão <span class="btn">Atrasada</span> para filtrar.</li>
+<li>Mostrar a preventiva atrasada e clicar em <span class="btn">Gerar ordem de serviço</span> (ou só apontar).</li>
+<li>Clicar em <span class="btn">Nova programação</span>: P-101, Inspeção visual, frequência Mensal; mostrar que a próxima data é calculada; clicar em <span class="btn">Programar</span>.</li></ol></div>
+<div class="col fala"><div class="rot">Narração</div><p>"Para a P-101 não quebrar de novo, programamos uma inspeção mensal. O sistema calcula sozinho a próxima data e avisa quando estiver chegando. Preventivas atrasadas aparecem em destaque e viram ordem de serviço com um clique. É assim que a fábrica sai do modo 'apagar incêndio'."</p></div></div></div>
+
+<div class="cena"><div class="cena-head"><strong>Cena 13 · Indicadores para a diretoria</strong><span>9:15 – 10:15 · Relatórios</span></div>
+<div class="cena-body"><div class="col acoes"><div class="rot">Na tela</div><ol>
+<li>Clicar em <span class="btn">90 dias</span>.</li>
+<li>Apontar os cartões MTTR, MTBF, Disponibilidade e Cumprimento de prazo.</li>
+<li>Descer até o ranking de equipamentos e a tabela de disponibilidade.</li>
+<li>Clicar em <span class="btn">Imprimir / PDF</span> e mostrar a prévia; cancelar.</li></ol></div>
+<div class="col fala"><div class="rot">Narração</div><p>"Tudo o que vimos alimenta os Relatórios. Aqui estão os indicadores que a diretoria acompanha: MTTR, o tempo médio de reparo; MTBF, o tempo médio entre falhas; a disponibilidade de cada máquina e o cumprimento de prazo das OS. Sem planilha e sem trabalho manual. O relatório pode ser impresso, salvo em PDF ou exportado para o Excel."</p></div></div></div>
+
+<div class="cena"><div class="cena-head"><strong>Cena 14 · Sugestões</strong><span>10:15 – 10:45 · Sugestões</span></div>
+<div class="cena-body"><div class="col acoes"><div class="rot">Na tela</div><ol>
+<li>Escolher tipo <b>Sugestão de melhoria</b>, página "Estoque e Peças", título e descrição.</li>
+<li>Clicar em <span class="btn">Enviar</span>.</li>
+<li>Como Administrador, clicar em <span class="btn">Responder</span>, mudar o status e salvar.</li></ol></div>
+<div class="col fala"><div class="rot">Narração</div><p>"Qualquer usuário pode relatar um erro ou sugerir uma melhoria direto no sistema. A mensagem chega para a administração e para a nossa equipe, e o autor acompanha a resposta. O Industria360 evolui junto com quem usa."</p></div></div></div>
+
+<div class="cena"><div class="cena-head"><strong>Cena 15 · Encerramento</strong><span>10:45 – 11:15 · voltar ao Dashboard</span></div>
+<div class="cena-body"><div class="col acoes"><div class="rot">Na tela</div><ol>
+<li>Voltar ao Dashboard e deixar parado.</li>
+<li>No editor: colocar o logo e o contato da equipe na tela final.</li></ol></div>
+<div class="col fala"><div class="rot">Narração</div><p>"Chamado, ordem de serviço, peças, preventivas e indicadores: tudo conectado, num só lugar, pronto para usar hoje. Industria360: a manutenção da sua fábrica, sob controle. Fale com a gente e comece um piloto na sua unidade."</p></div></div></div>
+
+<h2>Como gravar e editar (programas que já vêm no Windows)</h2>
+<table>
+<tr><th style="width:26%">Etapa</th><th>Como fazer</th></tr>
+<tr><td>Gravar a tela</td><td><b>Clipchamp</b> (menu Iniciar → Clipchamp → Gravar → Tela) ou <b>Xbox Game Bar</b>: abrir o navegador e apertar <b>Win + Alt + R</b> para começar e parar.</td></tr>
+<tr><td>Gravar a voz</td><td>Num lugar silencioso, com fone de ouvido com microfone. Ler cada cena devagar, com pausas. O <b>Gravador de Som</b> do Windows serve.</td></tr>
+<tr><td>Juntar e editar</td><td>No <b>Clipchamp</b>: colocar o vídeo da tela, a narração por cima, cortar as esperas e acelerar partes de digitação.</td></tr>
+<tr><td>Legendas</td><td>Clipchamp → Legendas → Ativar legendas automáticas (português). Muita gente assiste sem som.</td></tr>
+<tr><td>Exportar</td><td>Em <b>1080p</b>. Para mandar por WhatsApp ou e-mail, subir no YouTube como "Não listado" e mandar o link.</td></tr>
+</table>
+
+<div class="dica"><b>Também vale fazer:</b> uma versão curta de <b>1 minuto</b> (cenas 1, 4, 8, 9 e 13) para redes sociais e para abrir as apresentações.</div>
+
+<div class="rodape">Industria360 · Roteiro do vídeo de demonstração</div>
+</body>
+</html>

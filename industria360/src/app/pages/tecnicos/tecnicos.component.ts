@@ -12,10 +12,11 @@ import { campoInvalido, mensagemErro, naoVazio, unico } from '../../shared/utils
 import { contem, iniciais } from '../../shared/utils/codigos';
 import { exportarCSV } from '../../shared/utils/exportacao';
 
+import { ListaVaziaComponent } from '../../shared/components/lista-vazia.component';
 @Component({
   selector: 'app-tecnicos',
   standalone: true,
-  imports: [ReactiveFormsModule, FormsModule, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
+  imports: [ListaVaziaComponent, ReactiveFormsModule, FormsModule, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './tecnicos.component.html',
   styleUrl: './tecnicos.component.css',

@@ -1,0 +1,35 @@
+.select.sm { height: 32px; font-size: 12.5px; min-width: 130px; }
+.select.sm.dia { min-width: 90px; }
+.cell-main { font-weight: 600; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.gerar { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.gerar label { width: 100%; }
+.gerar .input { width: 180px; }
+
+.planos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.plano { display: flex; flex-direction: column; gap: 10px; }
+.plano.inativo { opacity: .6; }
+.plano.destaque { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset; }
+.plano .desc { flex: 1; min-height: 36px; }
+.preco { font-size: 28px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.preco small { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-left: 2px; }
+.limites { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--text-soft); }
+.limites li { display: flex; align-items: center; gap: 8px; }
+.atual-tag { background: rgba(245, 158, 11, .15); color: var(--orange); border-color: rgba(245, 158, 11, .4); }
+
+.atual { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.atual .nome { font-size: 22px; font-weight: 700; }
+.uso .progress { margin-top: 6px; }
+
+.informado { margin-top: 4px; font-size: 11.5px; color: #60A5FA; font-weight: 600; }
+.valor-pagar { font-size: 32px; font-weight: 800; text-align: center; margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+.pix { display: flex; gap: 18px; align-items: flex-start; }
+.pix img { border-radius: 10px; background: #fff; padding: 8px; flex: none; }
+.pix-txt { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.copia { font-size: 11px; word-break: break-all; resize: none; }
+.conta { padding: 14px; border: 1px solid var(--border); border-radius: var(--radius); }
+@media (max-width: 560px) { .pix { flex-direction: column; align-items: center; } }
+
+.section-h { font-size: 16px; margin: 4px 0 12px; }
+.pad-h { padding: 16px 18px 0; }

@@ -110,6 +110,7 @@
           <option value="" disabled>Selecione…</option>
           @for (c of config.config().categoriasEquipamento; track c) { <option [value]="c">{{ c }}</option> }
         </select>
+        <app-lista-vazia [itens]="config.config().categoriasEquipamento" nome="categoria de equipamento" aba="categorias" />
         @if (inv('categoria')) { <span class="error-msg">{{ erro('categoria') }}</span> }
       </div>
       <div class="field">
@@ -146,6 +147,7 @@
           <option value="" disabled>Selecione…</option>
           @for (s of config.config().setores; track s) { <option [value]="s">{{ s }}</option> }
         </select>
+        <app-lista-vazia [itens]="config.config().setores" nome="setor" aba="setores" />
         @if (inv('setor')) { <span class="error-msg">{{ erro('setor') }}</span> }
       </div>
       <div class="field span-2">

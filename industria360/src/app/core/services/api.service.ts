@@ -1,11 +1,12 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { firstValueFrom, Observable } from 'rxjs';
 import {
-  Chamado, Configuracao, Corretiva, Entidade, Equipamento, OrdemServico, Peca,
-  Preventiva, Sugestao, Tecnico, Usuario
+  Assinatura, CadastroEmpresa, Chamado, Fatura, PagamentoFatura, PainelFinanceiro, Plano, Recebimento, Configuracao, Corretiva, Entidade, Equipamento, OrdemServico, Peca,
+  Preventiva, Sessao, Sugestao, Tecnico, UsuarioEquipe
 } from '../models';
 import { NotificacaoService } from './notificacao.service';
+import { StorageService } from './storage.service';
 
 /** Recursos (tabelas) disponíveis na API. */
 export interface DadosSistema {
@@ -18,14 +19,24 @@ export interface DadosSistema {
   corretivas: Corretiva[];
   pecas: Peca[];
   sugestoes: Sugestao[];
+  /** Plano e uso da empresa (somente leitura; muda pela tela Financeiro). */
+  assinatura: Assinatura | null;
 }
 
-export type RecursoApi = Exclude<keyof DadosSistema, 'configuracao'>;
+export type RecursoApi = Exclude<keyof DadosSistema, 'configuracao' | 'assinatura'>;
+
+export const CHAVE_SESSAO = 'sessao';
+
+/** Envia o token do usuário logado em todas as chamadas à API. */
+export const tokenInterceptor: HttpInterceptorFn = (req, next) => {
+  const token = inject(StorageService).get<Sessao>(CHAVE_SESSAO)?.token;
+  return next(token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req);
+};
 
 /**
  * Comunicação com a API REST (Node.js + Express + MySQL).
  *
- * - Na inicialização do site, todos os dados são carregados de uma vez (`carregar`).
+ * - Depois do login, todos os dados da empresa são carregados de uma vez (`carregar`).
  * - As gravações são enviadas em FILA, uma de cada vez e na ordem em que
  *   aconteceram (ex.: o chamado é gravado antes da OS que aponta para ele).
  *   A tela é atualizada na hora; se o banco recusar, o usuário é avisado.
@@ -34,6 +45,7 @@ export type RecursoApi = Exclude<keyof DadosSistema, 'configuracao'>;
 export class ApiService {
   private readonly http = inject(HttpClient);
   private readonly notif = inject(NotificacaoService);
+  private readonly storage = inject(StorageService);
   private readonly base = '/api';
 
   private dados: Partial<DadosSistema> = {};
@@ -53,10 +65,21 @@ export class ApiService {
 
   /** Carga inicial (executada antes de o site abrir — ver app.config.ts). */
   async carregar(): Promise<void> {
+    // Sem login não há o que carregar: o site abre na tela de acesso
+    if (!this.storage.get<Sessao>(CHAVE_SESSAO)?.token) {
+      this.status.set('ok');
+      return;
+    }
     try {
       this.dados = await firstValueFrom(this.http.get<DadosSistema>(`${this.base}/dados`));
       this.status.set('ok');
     } catch (e) {
+      if (e instanceof HttpErrorResponse && e.status === 401) {
+        // Token vencido ou usuário desativado: volta para o login
+        this.storage.remove(CHAVE_SESSAO);
+        this.status.set('ok');
+        return;
+      }
       this.status.set('offline');
       this.erroConexao.set(this.mensagem(e));
     }
@@ -90,45 +113,146 @@ export class ApiService {
     this.pendentes.update(n => n + 1);
     this.fila = this.fila
       .then(() => firstValueFrom(requisicao()))
-      .catch(e => this.notif.erro(
-        `${this.mensagem(e)} Recarregue a página (F5) para ver os dados que estão no banco.`,
-        'Não foi possível salvar'
-      ))
+      .catch(e => {
+        if (e instanceof HttpErrorResponse && e.status === 401) return this.sessaoExpirada();
+        if (e instanceof HttpErrorResponse && e.status === 402) {
+          this.notif.aviso(this.mensagem(e), 'Sistema somente para consulta');
+          return;
+        }
+        this.notif.erro(`${this.mensagem(e)} Recarregue a página (F5) para ver os dados que estão no banco.`, 'Não foi possível salvar');
+      })
       .finally(() => this.pendentes.update(n => n - 1));
   }
 
+  private sessaoExpirada() {
+    this.notif.aviso('Sua sessão expirou. Entre novamente.', 'Sessão encerrada');
+    this.storage.remove(CHAVE_SESSAO);
+    setTimeout(() => { window.location.hash = '#/login'; window.location.reload(); }, 1500);
+  }
+
   // ------------------------------------------------------------------
-  // Chamadas diretas
+  // Autenticação
   // ------------------------------------------------------------------
-  /** Retorna o usuário, ou null se login/senha estiverem errados. */
-  async login(login: string, senha: string): Promise<Usuario | null> {
+  /** Retorna a sessão, ou null se e-mail/senha estiverem errados. Lança erro com a mensagem da API nos outros casos. */
+  async login(email: string, senha: string): Promise<Sessao | null> {
     try {
-      return await firstValueFrom(this.http.post<Usuario>(`${this.base}/auth/login`, { login, senha }));
+      return await firstValueFrom(this.http.post<Sessao>(`${this.base}/auth/login`, { email, senha }));
     } catch (e) {
       if (e instanceof HttpErrorResponse && e.status === 401) return null;
       throw new Error(this.mensagem(e));
     }
   }
 
+  cadastrarEmpresa(dados: CadastroEmpresa): Promise<Sessao> {
+    return this.chamar(this.http.post<Sessao>(`${this.base}/auth/cadastro`, dados));
+  }
+
+  /** Pede o link de nova senha por e-mail. Retorna a mensagem da API. */
+  async esqueciSenha(email: string): Promise<string> {
+    const r = await this.chamar(this.http.post<{ mensagem: string }>(`${this.base}/auth/esqueci`, { email }));
+    return r.mensagem;
+  }
+
+  redefinirSenha(token: string, senha: string): Promise<unknown> {
+    return this.chamar(this.http.post(`${this.base}/auth/redefinir`, { token, senha }));
+  }
+
+  trocarMinhaSenha(senhaAtual: string, novaSenha: string): Promise<unknown> {
+    return this.chamar(this.http.post(`${this.base}/auth/senha`, { senhaAtual, novaSenha }));
+  }
+
+  // ------------------------------------------------------------------
+  // Usuários da empresa (Administrador)
+  // ------------------------------------------------------------------
+  listarUsuarios(): Promise<UsuarioEquipe[]> {
+    return this.chamar(this.http.get<UsuarioEquipe[]>(`${this.base}/usuarios`));
+  }
+
+  criarUsuario(dados: { nome: string; email: string; perfil: string; senha: string }): Promise<unknown> {
+    return this.chamar(this.http.post(`${this.base}/usuarios`, dados));
+  }
+
+  atualizarUsuario(id: number, dados: Partial<{ nome: string; perfil: string; ativo: boolean; senha: string }>): Promise<unknown> {
+    return this.chamar(this.http.patch(`${this.base}/usuarios/${id}`, dados));
+  }
+
+  // ------------------------------------------------------------------
+  // Financeiro (planos, assinatura e faturas)
+  // ------------------------------------------------------------------
+  listarPlanos(): Promise<Plano[]> {
+    return this.chamar(this.http.get<Plano[]>(`${this.base}/financeiro/planos`));
+  }
+
+  minhaAssinatura(): Promise<{ assinatura: Assinatura | null; faturas: Fatura[] }> {
+    return this.chamar(this.http.get<{ assinatura: Assinatura | null; faturas: Fatura[] }>(`${this.base}/financeiro/assinatura`));
+  }
+
+  contratarPlano(planoId: number): Promise<Assinatura> {
+    return this.chamar(this.http.put<Assinatura>(`${this.base}/financeiro/assinatura`, { planoId }));
+  }
+
+  painelFinanceiro(): Promise<PainelFinanceiro> {
+    return this.chamar(this.http.get<PainelFinanceiro>(`${this.base}/financeiro/painel`));
+  }
+
+  salvarPlano(plano: Partial<Plano>): Promise<unknown> {
+    return plano.id
+      ? this.chamar(this.http.put(`${this.base}/financeiro/planos/${plano.id}`, plano))
+      : this.chamar(this.http.post(`${this.base}/financeiro/planos`, plano));
+  }
+
+  atualizarAssinatura(empresaId: number, dados: { status?: string; planoId?: number; diaVencimento?: number }): Promise<unknown> {
+    return this.chamar(this.http.patch(`${this.base}/financeiro/assinaturas/${empresaId}`, dados));
+  }
+
+  gerarFaturas(competencia: string): Promise<{ geradas: number }> {
+    return this.chamar(this.http.post<{ geradas: number }>(`${this.base}/financeiro/faturas/gerar`, { competencia }));
+  }
+
+  atualizarFatura(id: number, status: string, formaPagamento?: string): Promise<unknown> {
+    return this.chamar(this.http.patch(`${this.base}/financeiro/faturas/${id}`, { status, formaPagamento }));
+  }
+
+  recebimento(): Promise<Recebimento> {
+    return this.chamar(this.http.get<Recebimento>(`${this.base}/financeiro/recebimento`));
+  }
+
+  salvarRecebimento(dados: Partial<Recebimento>): Promise<unknown> {
+    return this.chamar(this.http.put(`${this.base}/financeiro/recebimento`, dados));
+  }
+
+  pagamentoFatura(id: number): Promise<PagamentoFatura> {
+    return this.chamar(this.http.get<PagamentoFatura>(`${this.base}/financeiro/faturas/${id}/pagamento`));
+  }
+
+  informarPagamento(id: number, forma: string, observacao: string): Promise<unknown> {
+    return this.chamar(this.http.post(`${this.base}/financeiro/faturas/${id}/informar`, { forma, observacao }));
+  }
+
+  // ------------------------------------------------------------------
+  // Dados da empresa
+  // ------------------------------------------------------------------
   async baixarBackup(): Promise<unknown> {
     await this.aguardarFila();
-    return firstValueFrom(this.http.get(`${this.base}/backup`));
+    return this.chamar(this.http.get(`${this.base}/backup`));
   }
 
   async importarBackup(dados: unknown): Promise<void> {
     await this.aguardarFila();
-    try {
-      await firstValueFrom(this.http.post(`${this.base}/backup`, dados));
-    } catch (e) {
-      throw new Error(this.mensagem(e));
-    }
+    await this.chamar(this.http.post(`${this.base}/backup`, dados));
   }
 
   async apagarTudo(): Promise<void> {
     await this.aguardarFila();
+    await this.chamar(this.http.delete(`${this.base}/dados`));
+  }
+
+  /** Executa uma chamada direta, convertendo erros HTTP em mensagens amigáveis. */
+  private async chamar<T>(obs: Observable<T>): Promise<T> {
     try {
-      await firstValueFrom(this.http.delete(`${this.base}/dados`));
+      return await firstValueFrom(obs);
     } catch (e) {
+      if (e instanceof HttpErrorResponse && e.status === 401 && this.storage.get<Sessao>(CHAVE_SESSAO)) this.sessaoExpirada();
       throw new Error(this.mensagem(e));
     }
   }

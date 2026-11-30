@@ -8,6 +8,7 @@
       <div class="group">
         <span class="group-title">{{ g.titulo }}</span>
         @for (item of g.itens; track item.rota) {
+          @if (!item.visivel || item.visivel()) {
           <a class="link" [routerLink]="item.rota" routerLinkActive="active" (click)="navegou.emit()">
             <app-icon [name]="item.icone" [size]="18" />
             <span class="txt">{{ item.rotulo }}</span>
@@ -15,6 +16,7 @@
               <span class="count" [class]="'count c-' + item.tom">{{ item.contador() }}</span>
             }
           </a>
+          }
         }
       </div>
     }

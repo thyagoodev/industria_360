@@ -1,44 +1,66 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { Router } from '@angular/router';
-import { Usuario } from '../models';
+import { CadastroEmpresa, Sessao, Usuario } from '../models';
 import { StorageService } from './storage.service';
-import { ApiService } from './api.service';
+import { ApiService, CHAVE_SESSAO } from './api.service';
 
-/** Perfil com acesso total (ex.: gerenciar sugestões). */
+/** Perfil com acesso total na empresa (usuários, backup, sugestões). */
 export const PERFIL_ADMIN = 'Administrador';
 
+/** Sessão salva por versões antigas (sem token) é descartada. */
+function lerSessao(storage: StorageService): Sessao | null {
+  const s = storage.get<Sessao>(CHAVE_SESSAO);
+  return s?.token && s.usuario?.email ? s : null;
+}
+
 /**
- * Autenticação: usuário e senha são conferidos pela API na tabela `usuarios`
- * (senhas guardadas com hash bcrypt). A sessão fica salva neste navegador.
+ * Autenticação: e-mail e senha são conferidos pela API (senhas com hash bcrypt)
+ * e a API devolve um token JWT, salvo neste navegador.
+ *
+ * Ao entrar ou sair, o site é recarregado: assim os dados da empresa são
+ * carregados do zero e nada de uma empresa fica na memória de outra.
  */
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly storage = inject(StorageService);
   private readonly api = inject(ApiService);
-  private readonly router = inject(Router);
-  private readonly _usuario = signal<Usuario | null>(this.storage.get<Usuario>('sessao'));
+  private readonly sessao = signal<Sessao | null>(lerSessao(this.storage));
 
-  readonly usuario = this._usuario.asReadonly();
-  readonly autenticado = computed(() => this._usuario() !== null);
-  readonly ehAdmin = computed(() => this._usuario()?.perfil === PERFIL_ADMIN);
+  readonly usuario = computed<Usuario | null>(() => this.sessao()?.usuario ?? null);
+  readonly autenticado = computed(() => this.sessao() !== null);
+  readonly ehAdmin = computed(() => this.usuario()?.perfil === PERFIL_ADMIN);
+  readonly donoPlataforma = computed(() => !!this.usuario()?.donoPlataforma);
 
   /** Nome do usuário logado, usado como "responsável" nos históricos. */
   nomeResponsavel(): string {
-    return this._usuario()?.nome ?? 'Usuário';
+    return this.usuario()?.nome ?? 'Usuário';
   }
 
-  /** true = acesso liberado; false = usuário/senha inválidos. Lança erro se a API estiver fora do ar. */
-  async entrar(login: string, senha: string): Promise<boolean> {
-    const usuario = await this.api.login(login.trim().toLowerCase(), senha);
-    if (!usuario) return false;
-    this._usuario.set(usuario);
-    this.storage.set('sessao', usuario);
+  /** true = acesso liberado (o site recarrega); false = e-mail/senha inválidos. Lança erro nos demais casos. */
+  async entrar(email: string, senha: string): Promise<boolean> {
+    const sessao = await this.api.login(email.trim().toLowerCase(), senha);
+    if (!sessao) return false;
+    this.iniciarSessao(sessao);
     return true;
   }
 
+  /** Cria a empresa e o usuário administrador, e já entra no sistema. */
+  async cadastrarEmpresa(dados: CadastroEmpresa): Promise<void> {
+    this.iniciarSessao(await this.api.cadastrarEmpresa({ ...dados, email: dados.email.trim().toLowerCase() }));
+  }
+
   sair() {
-    this._usuario.set(null);
-    this.storage.remove('sessao');
-    this.router.navigate(['/login']);
+    this.storage.remove(CHAVE_SESSAO);
+    this.recarregarEm('#/login');
+  }
+
+  private iniciarSessao(sessao: Sessao) {
+    this.storage.set(CHAVE_SESSAO, sessao);
+    this.sessao.set(sessao);
+    this.recarregarEm('#/dashboard');
+  }
+
+  private recarregarEm(hash: string) {
+    window.location.hash = hash;
+    window.location.reload();
   }
 }

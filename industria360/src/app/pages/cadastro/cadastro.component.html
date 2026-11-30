@@ -1,0 +1,82 @@
+<div class="login">
+  <section class="hero">
+    <div class="grid-bg"></div>
+    <div class="hero-content">
+      <app-logo [size]="64" />
+      <h1>Cadastre sua empresa<br /><span>e comece a gerir sua manutenção.</span></h1>
+      <p>Em menos de um minuto sua empresa tem um ambiente próprio, com dados separados das demais empresas da plataforma.</p>
+      <ul class="features">
+        <li><app-icon name="fabrica" [size]="18" /> Ambiente exclusivo para a sua empresa</li>
+        <li><app-icon name="usuario" [size]="18" /> Você entra como Administrador</li>
+        <li><app-icon name="equipe" [size]="18" /> Depois, cadastre a sua equipe em Configurações</li>
+        <li><app-icon name="banco" [size]="18" /> Tudo salvo no banco de dados</li>
+      </ul>
+    </div>
+    <div class="hero-foot">Projeto de inovação tecnológica · Gestão de manutenção industrial</div>
+  </section>
+
+  <section class="panel">
+    <form class="card-login card-cadastro" [formGroup]="form" (ngSubmit)="cadastrar()" novalidate>
+      <div class="mobile-logo"><app-logo [size]="44" /></div>
+      <h2>Cadastrar empresa</h2>
+      <p class="sub">Campos com <span class="req">*</span> são obrigatórios</p>
+
+      <div class="grupo">
+        <span class="grupo-titulo"><app-icon name="fabrica" [size]="14" /> Empresa</span>
+        <div class="field">
+          <label for="cemp">Nome da empresa <span class="req">*</span></label>
+          <input id="cemp" class="input" formControlName="empresa" autocomplete="organization" placeholder="Ex.: Metalúrgica Silva Ltda" [class.invalid]="inv('empresa')" />
+          @if (inv('empresa')) { <span class="error-msg">{{ msg('empresa') }}</span> }
+        </div>
+        <div class="field">
+          <label for="ccnpj">CNPJ <span class="opc">(opcional)</span></label>
+          <input id="ccnpj" class="input mono" formControlName="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00" (input)="formatarCnpj()" [class.invalid]="inv('cnpj')" />
+          @if (inv('cnpj')) { <span class="error-msg">{{ msg('cnpj') }}</span> }
+        </div>
+      </div>
+
+      <div class="grupo">
+        <span class="grupo-titulo"><app-icon name="usuario" [size]="14" /> Seu acesso (Administrador)</span>
+        <div class="field">
+          <label for="cnome">Seu nome <span class="req">*</span></label>
+          <input id="cnome" class="input" formControlName="nome" autocomplete="name" placeholder="Nome completo" [class.invalid]="inv('nome')" />
+          @if (inv('nome')) { <span class="error-msg">{{ msg('nome') }}</span> }
+        </div>
+        <div class="field">
+          <label for="cemail">E-mail <span class="req">*</span></label>
+          <input id="cemail" type="email" class="input" formControlName="email" autocomplete="email" placeholder="seuemail@gmail.com" [class.invalid]="inv('email')" />
+          @if (inv('email')) { <span class="error-msg">{{ msg('email') }}</span> }
+          @else { <span class="hint">Você vai usar este e-mail para entrar.</span> }
+        </div>
+        <div class="duas">
+          <div class="field">
+            <label for="csenha">Senha <span class="req">*</span></label>
+            <input id="csenha" class="input" [type]="mostrarSenha() ? 'text' : 'password'" formControlName="senha" autocomplete="new-password" placeholder="Mín. 6 caracteres" [class.invalid]="inv('senha')" />
+            @if (inv('senha')) { <span class="error-msg">{{ msg('senha') }}</span> }
+          </div>
+          <div class="field">
+            <label for="cconf">Confirmar senha <span class="req">*</span></label>
+            <input id="cconf" class="input" [type]="mostrarSenha() ? 'text' : 'password'" formControlName="confirmacao" autocomplete="new-password" placeholder="Repita a senha" [class.invalid]="inv('confirmacao')" />
+            @if (inv('confirmacao')) { <span class="error-msg">{{ msg('confirmacao') }}</span> }
+          </div>
+        </div>
+        <label class="checkbox"><input type="checkbox" [checked]="mostrarSenha()" (change)="mostrarSenha.set(!mostrarSenha())" /> Mostrar senhas</label>
+      </div>
+
+      @if (erro()) {
+        <div class="alert alert-danger"><app-icon name="alerta" [size]="16" /> {{ erro() }}</div>
+      }
+
+      <button type="submit" class="btn btn-primary btn-block lg" [disabled]="salvando()">
+        {{ salvando() ? 'Cadastrando…' : 'Cadastrar e entrar' }} <app-icon name="seta-direita" [size]="16" />
+      </button>
+
+      <div class="alt">
+        Já tem uma conta?
+        <a routerLink="/login">Entrar</a>
+      </div>
+
+      <p class="copy">© {{ ano }} INDUSTRIA360 – Gestão Industrial Inteligente</p>
+    </form>
+  </section>
+</div>

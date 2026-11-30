@@ -11,10 +11,12 @@ export interface Sugestao extends Entidade {
   titulo: string;
   descricao: string;
   autorNome: string;
-  autorLogin: string;
+  autorEmail: string;
   dataEnvio: string; // ISO
   status: StatusSugestao;
   resposta?: string; // retorno do administrador
   respondidoPor?: string;
   dataResposta?: string; // ISO
+  /** Preenchido só para o dono da plataforma (vê sugestões de todas as empresas). */
+  empresaNome?: string;
 }

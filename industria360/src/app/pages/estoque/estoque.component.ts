@@ -11,10 +11,11 @@ import { campoInvalido, mensagemErro, naoVazio, unico } from '../../shared/utils
 import { contem } from '../../shared/utils/codigos';
 import { exportarCSV } from '../../shared/utils/exportacao';
 
+import { ListaVaziaComponent } from '../../shared/components/lista-vazia.component';
 @Component({
   selector: 'app-estoque',
   standalone: true,
-  imports: [ReactiveFormsModule, FormsModule, DatePipe, DecimalPipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
+  imports: [ListaVaziaComponent, ReactiveFormsModule, FormsModule, DatePipe, DecimalPipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './estoque.component.html',
   styleUrl: './estoque.component.css',

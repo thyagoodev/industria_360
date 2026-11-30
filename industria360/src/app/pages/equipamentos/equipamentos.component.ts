@@ -6,7 +6,7 @@ import {
   BadgeComponent, EmptyStateComponent, IconComponent, ModalComponent, PageHeaderComponent
 } from '../../shared/components';
 import {
-  ConfirmacaoService, ConfiguracaoService, CorretivaService, EquipamentoService, NotificacaoService,
+  AssinaturaService, ConfirmacaoService, ConfiguracaoService, CorretivaService, EquipamentoService, NotificacaoService,
   OrdemServicoService, PreventivaService, TecnicoService
 } from '../../core/services';
 import { Equipamento, SituacaoEquipamento } from '../../core/models';
@@ -16,10 +16,11 @@ import { contem } from '../../shared/utils/codigos';
 import { diferencaDias, hoje } from '../../shared/utils/datas';
 import { exportarCSV } from '../../shared/utils/exportacao';
 
+import { ListaVaziaComponent } from '../../shared/components/lista-vazia.component';
 @Component({
   selector: 'app-equipamentos',
   standalone: true,
-  imports: [ReactiveFormsModule, FormsModule, DatePipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
+  imports: [ListaVaziaComponent, ReactiveFormsModule, FormsModule, DatePipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './equipamentos.component.html',
   styleUrl: './equipamentos.component.css',
@@ -35,6 +36,7 @@ export class EquipamentosComponent implements OnInit {
   private readonly prevSvc = inject(PreventivaService);
   private readonly corrSvc = inject(CorretivaService);
   readonly tecSvc = inject(TecnicoService);
+  private readonly assinatura = inject(AssinaturaService);
 
   /** Filtro inicial vindo da URL (ex.: link dos cards do dashboard). */
   readonly situacao = input<string>();
@@ -100,6 +102,8 @@ export class EquipamentosComponent implements OnInit {
   // CRUD
   // ------------------------------------------------------------------
   novo() {
+    const bloqueio = this.assinatura.limiteEquipamentos(this.svc.itens().length);
+    if (bloqueio) { this.notif.aviso(bloqueio, 'Limite do plano'); return; }
     this.editandoId.set(null);
     this.enviado.set(false);
     this.form.reset({ codigo: this.svc.proximoCodigo(), situacao: 'Disponível', dataAquisicao: hoje() });

@@ -15,10 +15,11 @@ import { contem } from '../../shared/utils/codigos';
 import { hoje, somarDias } from '../../shared/utils/datas';
 import { exportarCSV } from '../../shared/utils/exportacao';
 
+import { ListaVaziaComponent } from '../../shared/components/lista-vazia.component';
 @Component({
   selector: 'app-chamados',
   standalone: true,
-  imports: [ReactiveFormsModule, FormsModule, DatePipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
+  imports: [ListaVaziaComponent, ReactiveFormsModule, FormsModule, DatePipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './chamados.component.html',
   styleUrl: './chamados.component.css',

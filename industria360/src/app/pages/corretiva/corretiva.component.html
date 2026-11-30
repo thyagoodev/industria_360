@@ -120,6 +120,7 @@
         <select id="cprio" class="select" formControlName="prioridade">
           @for (p of config.config().prioridades; track p.nome) { <option [value]="p.nome">{{ p.nome }}</option> }
         </select>
+        <app-lista-vazia [itens]="config.config().prioridades" nome="prioridade" aba="prioridades" />
       </div>
       <div class="field">
         <label for="ctec">Técnico responsável</label>

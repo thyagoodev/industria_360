@@ -176,7 +176,7 @@ const ENTIDADES = {
       titulo: ['titulo', 'str'],
       descricao: ['descricao', 'str'],
       autorNome: ['autor_nome', 'str'],
-      autorLogin: ['autor_login', 'str'],
+      autorEmail: ['autor_email', 'str'],
       dataEnvio: ['data_envio', 'datetime'],
       status: ['status', 'str'],
       resposta: ['resposta', 'str', '?'],

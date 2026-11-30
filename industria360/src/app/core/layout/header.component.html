@@ -56,6 +56,11 @@
       </button>
       @if (painel() === 'usuario') {
         <div class="pop pop-user" (click)="$event.stopPropagation()">
+          <div class="conta">
+            <strong>{{ auth.usuario()?.empresaNome }}</strong>
+            <small>{{ auth.usuario()?.email }}</small>
+          </div>
+          <a class="menu-item" routerLink="/configuracoes" [queryParams]="{ aba: 'conta' }" (click)="painel.set(null)"><app-icon name="usuario" [size]="16" /> Minha conta</a>
           <a class="menu-item" routerLink="/configuracoes" (click)="painel.set(null)"><app-icon name="config" [size]="16" /> Configurações</a>
           <button class="menu-item danger" (click)="auth.sair()"><app-icon name="sair" [size]="16" /> Sair do sistema</button>
         </div>

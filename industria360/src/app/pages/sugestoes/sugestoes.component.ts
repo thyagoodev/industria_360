@@ -82,7 +82,7 @@ export class SugestoesComponent {
   readonly fModulo = signal('');
 
   /** Base da lista conforme o perfil. */
-  readonly base = computed(() => (this.auth.ehAdmin() ? this.svc.itens() : this.svc.minhas()));
+  readonly base = computed(() => (this.svc.podeGerenciar() ? this.svc.itens() : this.svc.minhas()));
 
   readonly resumo = computed(() => this.statusLista.map(s => ({ s, n: this.base().filter(x => x.status === s).length })));
 
@@ -134,9 +134,9 @@ export class SugestoesComponent {
   }
 
   exportar() {
-    exportarCSV('sugestoes.csv', ['Data', 'Tipo', 'Página', 'Título', 'Descrição', 'Autor', 'Status', 'Resposta', 'Respondido por'],
+    exportarCSV('sugestoes.csv', ['Data', 'Empresa', 'Tipo', 'Página', 'Título', 'Descrição', 'Autor', 'Status', 'Resposta', 'Respondido por'],
       this.filtradas().map(s => [
-        new Date(s.dataEnvio).toLocaleString('pt-BR'), s.tipo, s.modulo, s.titulo, s.descricao, s.autorNome, s.status, s.resposta, s.respondidoPor,
+        new Date(s.dataEnvio).toLocaleString('pt-BR'), s.empresaNome ?? this.auth.usuario()?.empresaNome, s.tipo, s.modulo, s.titulo, s.descricao, s.autorNome, s.status, s.resposta, s.respondidoPor,
       ]));
     this.notif.info(`${this.filtradas().length} sugestão(ões) exportada(s).`, 'Exportação concluída');
   }

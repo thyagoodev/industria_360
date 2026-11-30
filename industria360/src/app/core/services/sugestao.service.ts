@@ -20,16 +20,19 @@ export class SugestaoService extends BaseCrudService<Sugestao> {
 
   /** Sugestões enviadas pelo usuário logado. */
   readonly minhas = computed(() => {
-    const login = this.auth.usuario()?.login;
-    return this._itens().filter(s => s.autorLogin === login);
+    const email = this.auth.usuario()?.email;
+    return this._itens().filter(s => s.autorEmail === email);
   });
+
+  /** Administrador da empresa ou dono da plataforma: vê todas, muda status e responde. */
+  readonly podeGerenciar = computed(() => this.auth.ehAdmin() || this.auth.donoPlataforma());
 
   criar(dados: SugestaoDados): Sugestao {
     const u = this.auth.usuario();
     return this.inserir({
       ...dados,
       autorNome: u?.nome ?? 'Usuário',
-      autorLogin: u?.login ?? '',
+      autorEmail: u?.email ?? '',
       dataEnvio: agoraISO(),
       status: 'Nova',
     });

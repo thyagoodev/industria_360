@@ -14,10 +14,11 @@ import { contem } from '../../shared/utils/codigos';
 import { agoraISO, diferencaHoras, hoje, paraDataHoraLocal, somarDias } from '../../shared/utils/datas';
 import { exportarCSV } from '../../shared/utils/exportacao';
 
+import { ListaVaziaComponent } from '../../shared/components/lista-vazia.component';
 @Component({
   selector: 'app-corretiva',
   standalone: true,
-  imports: [ReactiveFormsModule, FormsModule, DatePipe, DecimalPipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
+  imports: [ListaVaziaComponent, ReactiveFormsModule, FormsModule, DatePipe, DecimalPipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './corretiva.component.html',
   styleUrl: './corretiva.component.css',

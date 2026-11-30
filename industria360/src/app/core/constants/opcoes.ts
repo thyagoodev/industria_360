@@ -39,6 +39,9 @@ export const STATUS_SUGESTAO: StatusSugestao[] = ['Nova', 'Em análise', 'Resolv
 
 /** Páginas/módulos do sistema que podem ser citados em uma sugestão. */
 export const MODULOS_SISTEMA = [
-  'Geral', 'Login', 'Dashboard', 'Equipamentos', 'Ordens de Serviço', 'Chamados', 'Manutenção Preventiva',
+  'Geral', 'Login', 'Cadastro de empresa', 'Dashboard', 'Equipamentos', 'Ordens de Serviço', 'Chamados', 'Manutenção Preventiva',
   'Manutenção Corretiva', 'Estoque e Peças', 'Técnicos', 'Relatórios', 'Configurações', 'Sugestões'
 ];
+
+/** Perfis de usuário (o Administrador gerencia a equipe e os dados da empresa). */
+export const PERFIS_USUARIO = ['Administrador', 'Planejamento', 'Técnico', 'Operador'];

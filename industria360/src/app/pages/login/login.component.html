@@ -20,19 +20,22 @@
     <form class="card-login" [formGroup]="form" (ngSubmit)="entrar()" novalidate>
       <div class="mobile-logo"><app-logo [size]="44" /></div>
       <h2>Acessar o sistema</h2>
-      <p class="sub">{{ config.config().unidade || 'Gestão Industrial Inteligente' }}</p>
+      <p class="sub">Entre com o e-mail cadastrado na sua empresa</p>
 
       <div class="field">
-        <label for="login">Usuário <span class="req">*</span></label>
+        <label for="email">E-mail <span class="req">*</span></label>
         <div class="input-ic">
-          <app-icon name="usuario" [size]="16" />
-          <input id="login" class="input" formControlName="login" autocomplete="username" placeholder="Seu usuário"
-            [class.invalid]="enviado() && form.controls.login.invalid" />
+          <app-icon name="email" [size]="16" />
+          <input id="email" type="email" class="input" formControlName="email" autocomplete="email" placeholder="seuemail@gmail.com"
+            [class.invalid]="enviado() && form.controls.email.invalid" />
         </div>
       </div>
 
       <div class="field">
-        <label for="senha">Senha <span class="req">*</span></label>
+        <div class="row-between">
+          <label for="senha">Senha <span class="req">*</span></label>
+          <a class="esqueci" routerLink="/esqueci-senha">Esqueci minha senha</a>
+        </div>
         <div class="input-ic">
           <app-icon name="cadeado" [size]="16" />
           <input id="senha" class="input" [type]="mostrarSenha() ? 'text' : 'password'" formControlName="senha"
@@ -50,6 +53,11 @@
       <button type="submit" class="btn btn-primary btn-block lg" [disabled]="entrando()">
         {{ entrando() ? 'Entrando…' : 'Entrar' }} <app-icon name="seta-direita" [size]="16" />
       </button>
+
+      <div class="alt">
+        Sua empresa ainda não usa o INDUSTRIA360?
+        <a routerLink="/cadastro">Cadastrar empresa</a>
+      </div>
 
       <p class="copy">© {{ ano }} INDUSTRIA360 – Gestão Industrial Inteligente</p>
     </form>

@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { IconComponent, LogoComponent } from '../../shared/components';
-import { AuthService, ConfiguracaoService, NotificacaoService } from '../../core/services';
+import { AuthService } from '../../core/services';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule, IconComponent, LogoComponent],
+  imports: [ReactiveFormsModule, RouterLink, IconComponent, LogoComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
@@ -15,9 +15,7 @@ import { AuthService, ConfiguracaoService, NotificacaoService } from '../../core
 export class LoginComponent {
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
-  private readonly notif = inject(NotificacaoService);
   readonly auth = inject(AuthService);
-  readonly config = inject(ConfiguracaoService);
 
   readonly erro = signal('');
   readonly enviado = signal(false);
@@ -26,7 +24,7 @@ export class LoginComponent {
   readonly ano = new Date().getFullYear();
 
   readonly form = this.fb.nonNullable.group({
-    login: ['', Validators.required],
+    email: ['', [Validators.required, Validators.email]],
     senha: ['', Validators.required],
   });
 
@@ -38,21 +36,19 @@ export class LoginComponent {
     this.enviado.set(true);
     this.erro.set('');
     if (this.form.invalid) {
-      this.erro.set('Informe usuário e senha.');
+      this.erro.set(this.form.controls.email.hasError('email') ? 'Informe um e-mail válido.' : 'Informe e-mail e senha.');
       return;
     }
-    const { login, senha } = this.form.getRawValue();
+    const { email, senha } = this.form.getRawValue();
     this.entrando.set(true);
     try {
-      if (await this.auth.entrar(login, senha)) {
-        this.notif.sucesso(`Bem-vindo(a), ${this.auth.usuario()?.nome}.`, 'Acesso autorizado');
-        this.router.navigate(['/dashboard']);
-      } else {
-        this.erro.set('Usuário ou senha inválidos.');
+      // Em caso de sucesso o site recarrega já no Dashboard
+      if (!(await this.auth.entrar(email, senha))) {
+        this.erro.set('E-mail ou senha inválidos.');
+        this.entrando.set(false);
       }
     } catch (e) {
-      this.erro.set(`Não foi possível entrar: ${e instanceof Error ? e.message : 'erro de conexão.'}`);
-    } finally {
+      this.erro.set(e instanceof Error ? e.message : 'Não foi possível entrar.');
       this.entrando.set(false);
     }
   }

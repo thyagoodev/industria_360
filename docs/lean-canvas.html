@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Industria360 – Lean Canvas</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; margin: 0; padding: 0; }
+  html { height: 209mm; overflow: hidden; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1c2430; width: 297mm; height: 209mm; position: relative; overflow: hidden; }
+  .faixa-top { position: absolute; top: 0; left: 0; right: 0; height: 4mm; background: #F07C1E; border-bottom: 1.6mm solid #233A8B; }
+  .faixa-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 4mm; background: #F07C1E; border-top: 1.6mm solid #233A8B; }
+  .pagina { position: absolute; top: 8mm; left: 9mm; right: 9mm; bottom: 8mm; display: flex; flex-direction: column; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5mm; }
+  h1 { margin: 0; font-size: 23pt; font-weight: 800; color: #233A8B; letter-spacing: 0.5px; line-height: 1; }
+  .projeto { font-size: 9.5pt; color: #444; margin-top: 1.2mm; }
+  .projeto b { color: #233A8B; }
+  .marca { text-align: right; font-weight: 800; line-height: 1.05; display: flex; align-items: center; gap: 3mm; }
+  .marca .integra { color: #F07C1E; font-size: 14pt; font-style: italic; }
+  .marca .integra span { color: #233A8B; display: block; }
+  .marca .mais { font-size: 14pt; color: #233A8B; }
+  .marca .prog { color: #1E9E4A; font-size: 9.5pt; font-style: italic; text-align: left; }
+  .marca .prog span { color: #F2B705; display: block; }
+
+  .grade { flex: 1; display: grid; gap: 2mm; min-height: 0;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: minmax(0,1fr) minmax(0,1fr) minmax(0,0.62fr); }
+  .bloco { border: 0.5mm solid; border-top-width: 1.6mm; padding: 1.8mm 2.4mm; overflow: hidden; display: flex; flex-direction: column; }
+  .laranja { border-color: #F07C1E; } .laranja h2, .laranja h3 { color: #E06A10; }
+  .azul    { border-color: #233A8B; } .azul h2, .azul h3 { color: #233A8B; }
+  .verde   { border-color: #1E9E4A; } .verde h2, .verde h3 { color: #1E8A40; }
+  .amarelo { border-color: #F2B705; } .amarelo h2, .amarelo h3 { color: #D49A00; }
+  h2 { font-size: 10pt; margin: 0 0 0.4mm; line-height: 1.15; }
+  h3 { font-size: 9.2pt; margin: 1.6mm 0 0.4mm; line-height: 1.15; }
+  .dica { font-size: 6.6pt; color: #6b7480; margin: 0 0 1mm; line-height: 1.22; font-style: italic; }
+  ul { margin: 0; padding-left: 3.2mm; }
+  li { font-size: 7.6pt; line-height: 1.24; margin-bottom: 0.6mm; }
+  p.txt { font-size: 7.6pt; line-height: 1.26; margin: 0 0 0.8mm; }
+  .destaque { font-size: 8.8pt; font-weight: 600; color: #1c2430; line-height: 1.3; margin: 0 0 1mm; }
+  .sep { border-top: 0.3mm dashed #ccd2da; margin: 1.2mm 0 0; }
+  b { color: #1c2430; }
+
+  .alto-2 { grid-row: span 2; }
+  .largo  { grid-column: span 2; }
+  .largo3 { grid-column: span 3; }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4mm; }
+
+  footer { font-size: 6.6pt; color: #555; margin-top: 1.5mm; }
+</style>
+</head>
+<body>
+<div class="faixa-top"></div>
+<div class="pagina">
+  <header>
+    <div>
+      <h1>LEAN CANVAS</h1>
+      <div class="projeto">Nome do projeto / equipe: <b>Industria360 – Gestão Industrial Inteligente</b> (sistema de gestão de manutenção industrial)</div>
+    </div>
+    <div class="marca">
+      <div class="integra">INTEGRA<span>SENAI</span></div>
+      <div class="mais">+</div>
+      <div class="prog">PROGRAMA AUTONOMIA E RENDA<span>PETROBRAS</span></div>
+    </div>
+  </header>
+
+  <div class="grade">
+    <!-- 2. Problema + Alternativas -->
+    <section class="bloco laranja alto-2">
+      <h2>2. Problema</h2>
+      <p class="dica">3 problemas que seu produto ou serviço resolverá</p>
+      <ul>
+        <li><b>Máquina parada custa caro</b> e a fábrica só descobre o motivo depois: falta histórico de falhas, causas e consertos de cada equipamento.</li>
+        <li><b>Pedidos de manutenção se perdem:</b> o operador avisa por mensagem ou de boca, não há protocolo, prazo nem responsável, e ninguém sabe o status.</li>
+        <li><b>Manutenção só "apaga incêndio":</b> preventivas são esquecidas, a peça falta no estoque na hora do reparo e o gestor não tem MTTR, MTBF nem disponibilidade para decidir.</li>
+      </ul>
+      <div class="sep"></div>
+      <h3>Alternativas existentes</h3>
+      <p class="dica">Como esses problemas são resolvidos hoje em dia</p>
+      <ul>
+        <li>Planilhas de Excel, cadernos e quadros na parede.</li>
+        <li>Chamados por WhatsApp, telefone ou conversa no corredor.</li>
+        <li>Controle de estoque separado, feito pelo almoxarifado.</li>
+        <li>Sistemas EAM/ERP grandes (SAP PM, IBM Maximo): caros, complexos e com implantação de meses.</li>
+      </ul>
+    </section>
+
+    <!-- 4. Solução -->
+    <section class="bloco azul">
+      <h2>4. Solução</h2>
+      <p class="dica">Funções do seu produto ou serviço que resolverão o problema</p>
+      <ul>
+        <li><b>Chamado com protocolo</b> que vira Ordem de Serviço em um clique, com técnico, prazo pelo SLA da prioridade e histórico de cada mudança.</li>
+        <li><b>Corretiva</b> com causa, solução e horas de parada; <b>preventiva</b> que calcula a próxima data e avisa o vencimento.</li>
+        <li><b>Estoque</b> com baixa de peça ligada à OS e alerta de estoque mínimo.</li>
+        <li><b>Dashboard e relatórios</b> com MTTR, MTBF e disponibilidade (PDF, Excel).</li>
+      </ul>
+    </section>
+
+    <!-- 3. Proposta Única de Valor + Conceito -->
+    <section class="bloco verde alto-2">
+      <h2>3. Proposta Única de Valor</h2>
+      <p class="dica">Por que devem prestar atenção na sua solução, por que ela vale ser comprada e qual o diferencial dela</p>
+      <p class="destaque">“A manutenção da sua fábrica, sob controle”: do chamado ao indicador, tudo conectado num só lugar.</p>
+      <p class="txt">O vazamento numa bomba vira chamado, o chamado vira OS, o técnico usa a peça do estoque, registra causa e solução, e o resultado aparece no MTTR e na disponibilidade, sem planilha nem trabalho manual.</p>
+      <p class="txt"><b>Diferencial:</b> roda direto no navegador, a empresa se cadastra sozinha e começa a usar em menos de 1 minuto, sem instalação nem implantação demorada. Cada empresa tem seus dados separados e configura seus setores, prioridades e prazos.</p>
+      <div class="sep"></div>
+      <h3>Conceito de Alto Nível</h3>
+      <p class="dica">Analogia que explica sua solução: produto X para Y</p>
+      <p class="destaque">Industria360 = um “SAP PM” simples e pronto para usar, para a pequena e média indústria.</p>
+      <p class="txt">Ou: o “sistema de pedidos e entregas” da manutenção da fábrica: cada problema tem protocolo, responsável e prazo até ser resolvido.</p>
+    </section>
+
+    <!-- 9. Vantagem Injusta -->
+    <section class="bloco amarelo">
+      <h2>9. Vantagem Injusta</h2>
+      <p class="dica">O que você oferece que não poderá ser copiado nem comprado pelos concorrentes</p>
+      <ul>
+        <li>Equipe formada no SENAI, com o vocabulário e a rotina do chão de fábrica brasileiro (OS, SLA, MTTR, MTBF).</li>
+        <li>Canal de <b>Sugestões</b> dentro do sistema: os relatos de todas as empresas chegam direto à nossa equipe, e o produto evolui com quem usa.</li>
+        <li>Rede do programa Integra SENAI + Petrobras para chegar às primeiras indústrias.</li>
+      </ul>
+    </section>
+
+    <!-- 1. Segmentos + Primeiros adotantes -->
+    <section class="bloco laranja alto-2">
+      <h2>1. Segmentos de Clientes</h2>
+      <p class="dica">Para quais segmentos de clientes sua solução será mais relevante no mercado</p>
+      <ul>
+        <li>Indústrias de pequeno e médio porte com equipamentos críticos: metalúrgicas, usinagem, alimentos, química.</li>
+        <li>Plantas industriais, refinarias e fornecedores do setor de óleo e gás.</li>
+        <li>Usuários dentro da empresa: gestor de manutenção, planejador, técnicos, operadores (que abrem chamados) e almoxarifado.</li>
+      </ul>
+      <div class="sep"></div>
+      <h3>Primeiros adotantes</h3>
+      <p class="dica">Características das pessoas que primeiramente adotarão a solução</p>
+      <ul>
+        <li>Gestores e planejadores de manutenção que hoje controlam tudo em planilha e WhatsApp.</li>
+        <li>Fábricas com paradas frequentes que precisam mostrar à diretoria indicadores como MTTR e disponibilidade.</li>
+        <li>Indústrias parceiras do SENAI na região, dispostas a fazer um piloto em uma unidade.</li>
+      </ul>
+    </section>
+
+    <!-- 8. Principais Métricas -->
+    <section class="bloco azul">
+      <h2>8. Principais Métricas</h2>
+      <p class="dica">Quais as atividades que você mensurará</p>
+      <ul>
+        <li>Empresas cadastradas, usuários ativos e pilotos convertidos em clientes.</li>
+        <li>Chamados e OS registrados por mês (uso real do sistema).</li>
+        <li>Nos clientes: MTTR, MTBF, disponibilidade, % de preventivas em dia e % de OS no prazo.</li>
+        <li>Sugestões recebidas e respondidas; renovação das assinaturas.</li>
+      </ul>
+    </section>
+
+    <!-- 5. Canais -->
+    <section class="bloco amarelo">
+      <h2>5. Canais</h2>
+      <p class="dica">Meios para promover, conversar e entregar seu produto</p>
+      <ul>
+        <li><b>Promover:</b> vídeo de demonstração (história da Bomba P-101), LinkedIn e apresentações em indústrias, SENAI e feiras.</li>
+        <li><b>Conversar:</b> piloto em uma unidade, aba Sugestões no sistema, e-mail e WhatsApp da equipe.</li>
+        <li><b>Entregar:</b> pela internet (navegador), com cadastro da empresa feito na própria tela inicial.</li>
+      </ul>
+    </section>
+
+    <!-- 7. Estrutura de Custos -->
+    <section class="bloco azul largo">
+      <h2>7. Estrutura de Custos</h2>
+      <p class="dica">Custos fixos e variáveis, aquisição de clientes, distribuição, hospedagem, equipe etc.</p>
+      <div class="cols2">
+        <ul>
+          <li><b>Hospedagem:</b> servidor da API (Node.js), banco de dados MySQL, site, domínio e certificado de segurança (HTTPS).</li>
+          <li><b>Equipe:</b> desenvolvimento, correções e novas funções pedidas nas Sugestões.</li>
+        </ul>
+        <ul>
+          <li><b>Por cliente:</b> suporte, treinamento e ajuda para cadastrar equipamentos e peças.</li>
+          <li><b>Aquisição:</b> visitas, pilotos, vídeos e feiras; backups dos dados.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Estrutura de Faturamento -->
+    <section class="bloco verde largo3">
+      <h2>6. Estrutura de Faturamento</h2>
+      <p class="dica">Fontes de receita, modelo de faturamento, valor do cliente ao longo da vida, margem bruta estimada</p>
+      <div class="cols2">
+        <ul>
+          <li><b>Assinatura mensal por empresa (SaaS)</b>: o sistema já separa os dados de cada empresa, então um mesmo servidor atende vários clientes.</li>
+          <li>Planos por número de usuários e de equipamentos cadastrados.</li>
+          <li>Piloto gratuito em uma unidade para converter em assinatura.</li>
+        </ul>
+        <ul>
+          <li><b>Serviços:</b> implantação (cadastro inicial de equipamentos, peças e técnicos) e treinamento da equipe.</li>
+          <li><b>Valor ao longo do tempo:</b> quanto mais histórico a fábrica registra, mais úteis ficam os indicadores, o que favorece a renovação.</li>
+          <li><b>Margem:</b> alta, pois cada cliente novo usa a mesma estrutura de servidor.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <footer>INTEGRA SENAI PETROBRAS · Programa Autonomia e Renda Petrobras · Saga SENAI de Inovação</footer>
+</div>
+<div class="faixa-bot"></div>
+</body>
+</html>

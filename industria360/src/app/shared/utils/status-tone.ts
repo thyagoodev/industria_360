@@ -63,6 +63,11 @@ const MAPA: Record<string, Tone> = {
   'sugestao de melhoria': 'purple',
   'elogio': 'success',
   'duvida': 'info',
+  // Financeiro (assinaturas e faturas; "Atrasada", "Suspensa" e "Cancelada" já estão acima)
+  'ativa': 'success',
+  'teste': 'info',
+  'em aberto': 'warning',
+  'paga': 'success',
 };
 
 export function toneDe(valor: string | null | undefined): Tone | null {

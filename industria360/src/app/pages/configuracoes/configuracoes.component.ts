@@ -1,25 +1,43 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { IconComponent, ListaEditavelComponent, PageHeaderComponent } from '../../shared/components';
 import {
-  ChamadoService, ConfirmacaoService, ConfiguracaoService, CorretivaService, DadosService, EquipamentoService,
-  EstoqueService, NotificacaoService, OrdemServicoService, PreventivaService, SugestaoService, TecnicoService
+  AuthService, ChamadoService, ConfirmacaoService, ConfiguracaoService, CorretivaService, DadosService, EquipamentoService,
+  EstoqueService, NotificacaoService, OrdemServicoService, PreventivaService, TecnicoService
 } from '../../core/services';
 import { Configuracao, PrioridadeConfig } from '../../core/models';
 import { campoInvalido, mensagemErro, naoVazio } from '../../shared/utils/formulario';
+import { UsuariosComponent } from './usuarios.component';
+import { MinhaContaComponent } from './minha-conta.component';
 
-type Aba = 'empresa' | 'setores' | 'categorias' | 'prioridades' | 'sistema' | 'dados';
+type Aba = 'empresa' | 'setores' | 'categorias' | 'prioridades' | 'sistema' | 'usuarios' | 'conta' | 'dados';
 type ListaConfig = 'setores' | 'categoriasEquipamento' | 'categoriasChamado' | 'categoriasPeca' | 'especialidades';
+
+interface AbaConfig { id: Aba; rotulo: string; icone: string; soAdmin?: boolean; }
+
+const ABAS: AbaConfig[] = [
+  { id: 'empresa', rotulo: 'Empresa e unidade', icone: 'fabrica' },
+  { id: 'setores', rotulo: 'Setores', icone: 'camadas' },
+  { id: 'categorias', rotulo: 'Categorias', icone: 'filtro' },
+  { id: 'prioridades', rotulo: 'Prioridades', icone: 'alerta' },
+  { id: 'sistema', rotulo: 'Configurações gerais', icone: 'config' },
+  { id: 'usuarios', rotulo: 'Usuários', icone: 'equipe', soAdmin: true },
+  { id: 'conta', rotulo: 'Minha conta', icone: 'usuario' },
+  { id: 'dados', rotulo: 'Dados e backup', icone: 'arquivo', soAdmin: true },
+];
 
 @Component({
   selector: 'app-configuracoes',
   standalone: true,
-  imports: [ReactiveFormsModule, FormsModule, PageHeaderComponent, IconComponent, ListaEditavelComponent],
+  imports: [ReactiveFormsModule, FormsModule, PageHeaderComponent, IconComponent, ListaEditavelComponent, UsuariosComponent, MinhaContaComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './configuracoes.component.html',
   styleUrl: './configuracoes.component.css',
 })
 export class ConfiguracoesComponent {
+  private readonly auth = inject(AuthService);
+  /** Aba inicial pela URL, ex.: #/configuracoes?aba=conta */
+  readonly abaUrl = input<string | undefined>(undefined, { alias: 'aba' });
   private readonly fb = inject(FormBuilder);
   private readonly notif = inject(NotificacaoService);
   private readonly confirmacao = inject(ConfirmacaoService);
@@ -32,17 +50,17 @@ export class ConfiguracoesComponent {
   private readonly corrSvc = inject(CorretivaService);
   private readonly estSvc = inject(EstoqueService);
   private readonly tecSvc = inject(TecnicoService);
-  private readonly sugSvc = inject(SugestaoService);
 
   readonly aba = signal<Aba>('empresa');
-  readonly abas: { id: Aba; rotulo: string; icone: string }[] = [
-    { id: 'empresa', rotulo: 'Empresa e unidade', icone: 'fabrica' },
-    { id: 'setores', rotulo: 'Setores', icone: 'camadas' },
-    { id: 'categorias', rotulo: 'Categorias', icone: 'filtro' },
-    { id: 'prioridades', rotulo: 'Prioridades', icone: 'alerta' },
-    { id: 'sistema', rotulo: 'Configurações gerais', icone: 'config' },
-    { id: 'dados', rotulo: 'Dados e backup', icone: 'arquivo' },
-  ];
+  readonly abas = ABAS.filter(a => !a.soAdmin || this.auth.ehAdmin());
+
+  constructor() {
+    // Reage também quando a URL muda com a página já aberta (ex.: menu "Minha conta")
+    effect(() => {
+      const pedida = this.abas.find(a => a.id === this.abaUrl());
+      if (pedida) this.aba.set(pedida.id);
+    }, { allowSignalWrites: true });
+  }
 
   readonly enviado = signal(false);
 
@@ -72,9 +90,7 @@ export class ConfiguracoesComponent {
     { rotulo: 'Corretivas', n: this.corrSvc.itens().length, icone: 'ferramenta' },
     { rotulo: 'Peças', n: this.estSvc.itens().length, icone: 'estoque' },
     { rotulo: 'Técnicos', n: this.tecSvc.itens().length, icone: 'equipe' },
-    { rotulo: 'Sugestões', n: this.sugestoes(), icone: 'mensagem' },
   ]);
-  readonly sugestoes = computed(() => this.sugSvc.itens().length);
   readonly processando = signal(false);
 
   inv(c: string) { return campoInvalido(this.formEmpresa, c, this.enviado()); }
@@ -185,7 +201,7 @@ export class ConfiguracoesComponent {
   async apagarTudo() {
     const ok = await this.confirmacao.confirmar({
       titulo: 'Apagar todos os dados',
-      mensagem: 'Todos os registros (equipamentos, OS, chamados, preventivas, corretivas, peças, técnicos e sugestões) e as configurações serão apagados do banco de dados.\nOs usuários de acesso são mantidos. Esta ação não pode ser desfeita — exporte um backup antes, se precisar.',
+      mensagem: 'Todos os registros da sua empresa (equipamentos, OS, chamados, preventivas, corretivas, peças e técnicos), os setores, as categorias e as prioridades serão apagados do banco de dados.\nO nome da empresa, os usuários e as sugestões enviadas são mantidos. Esta ação não pode ser desfeita — exporte um backup antes, se precisar.',
       textoConfirmar: 'Apagar tudo', perigo: true,
     });
     if (!ok) return;
