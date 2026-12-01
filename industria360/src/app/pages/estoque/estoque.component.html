@@ -1,7 +1,7 @@
 <div class="page">
   <app-page-header title="Estoque e Peças" icon="estoque" subtitle="Controle de sobressalentes, materiais e movimentações do almoxarifado">
     <button class="btn" (click)="exportar()"><app-icon name="download" [size]="16" /> Exportar CSV</button>
-    <button class="btn btn-primary" (click)="novo()"><app-icon name="mais" [size]="16" /> Nova peça</button>
+    <button class="btn btn-primary" podeFazer="pecas:criar" (click)="novo()"><app-icon name="mais" [size]="16" /> Nova peça</button>
   </app-page-header>
 
   <div class="summary">
@@ -60,11 +60,11 @@
               <td><app-badge [value]="nivel(p)" /></td>
               <td class="text-right">
                 <div class="actions">
-                  <button class="icon-btn success" title="Entrada" (click)="abrirMov(p, 'Entrada')"><app-icon name="seta-baixo" [size]="16" /></button>
-                  <button class="icon-btn accent" title="Saída" (click)="abrirMov(p, 'Saída')" [disabled]="p.quantidade <= 0"><app-icon name="seta-cima" [size]="16" /></button>
+                  <button class="icon-btn success" title="Entrada" podeFazer="pecas:editar" (click)="abrirMov(p, 'Entrada')"><app-icon name="seta-baixo" [size]="16" /></button>
+                  <button class="icon-btn accent" title="Saída" podeFazer="pecas:editar" (click)="abrirMov(p, 'Saída')" [disabled]="p.quantidade <= 0"><app-icon name="seta-cima" [size]="16" /></button>
                   <button class="icon-btn" title="Histórico de movimentações" (click)="histId.set(p.id)"><app-icon name="historico" [size]="16" /></button>
-                  <button class="icon-btn" title="Editar" (click)="editar(p)"><app-icon name="editar" [size]="16" /></button>
-                  <button class="icon-btn danger" title="Excluir" (click)="excluir(p)"><app-icon name="excluir" [size]="16" /></button>
+                  <button class="icon-btn" title="Editar" podeFazer="pecas:editar" (click)="editar(p)"><app-icon name="editar" [size]="16" /></button>
+                  <button class="icon-btn danger" title="Excluir" podeFazer="pecas:excluir" (click)="excluir(p)"><app-icon name="excluir" [size]="16" /></button>
                 </div>
               </td>
             </tr>
@@ -207,9 +207,9 @@
       </table>
     </div>
     <div modal-footer>
-      <button class="btn" (click)="editar(p)"><app-icon name="editar" [size]="16" /> Editar</button>
-      <button class="btn" (click)="abrirMov(p, 'Saída')" [disabled]="p.quantidade <= 0"><app-icon name="seta-cima" [size]="16" /> Saída</button>
-      <button class="btn btn-primary" (click)="abrirMov(p, 'Entrada')"><app-icon name="seta-baixo" [size]="16" /> Entrada</button>
+      <button class="btn" podeFazer="pecas:editar" (click)="editar(p)"><app-icon name="editar" [size]="16" /> Editar</button>
+      <button class="btn" podeFazer="pecas:editar" (click)="abrirMov(p, 'Saída')" [disabled]="p.quantidade <= 0"><app-icon name="seta-cima" [size]="16" /> Saída</button>
+      <button class="btn btn-primary" podeFazer="pecas:editar" (click)="abrirMov(p, 'Entrada')"><app-icon name="seta-baixo" [size]="16" /> Entrada</button>
     </div>
   </app-modal>
 }

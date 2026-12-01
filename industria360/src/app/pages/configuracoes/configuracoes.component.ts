@@ -16,11 +16,11 @@ type ListaConfig = 'setores' | 'categoriasEquipamento' | 'categoriasChamado' | '
 interface AbaConfig { id: Aba; rotulo: string; icone: string; soAdmin?: boolean; }
 
 const ABAS: AbaConfig[] = [
-  { id: 'empresa', rotulo: 'Empresa e unidade', icone: 'fabrica' },
-  { id: 'setores', rotulo: 'Setores', icone: 'camadas' },
-  { id: 'categorias', rotulo: 'Categorias', icone: 'filtro' },
-  { id: 'prioridades', rotulo: 'Prioridades', icone: 'alerta' },
-  { id: 'sistema', rotulo: 'Configurações gerais', icone: 'config' },
+  { id: 'empresa', rotulo: 'Empresa e unidade', icone: 'fabrica', soAdmin: true },
+  { id: 'setores', rotulo: 'Setores', icone: 'camadas', soAdmin: true },
+  { id: 'categorias', rotulo: 'Categorias', icone: 'filtro', soAdmin: true },
+  { id: 'prioridades', rotulo: 'Prioridades', icone: 'alerta', soAdmin: true },
+  { id: 'sistema', rotulo: 'Configurações gerais', icone: 'config', soAdmin: true },
   { id: 'usuarios', rotulo: 'Usuários', icone: 'equipe', soAdmin: true },
   { id: 'conta', rotulo: 'Minha conta', icone: 'usuario' },
   { id: 'dados', rotulo: 'Dados e backup', icone: 'arquivo', soAdmin: true },
@@ -51,8 +51,9 @@ export class ConfiguracoesComponent {
   private readonly estSvc = inject(EstoqueService);
   private readonly tecSvc = inject(TecnicoService);
 
-  readonly aba = signal<Aba>('empresa');
   readonly abas = ABAS.filter(a => !a.soAdmin || this.auth.ehAdmin());
+  /** Quem não é Administrador só tem a aba "Minha conta". */
+  readonly aba = signal<Aba>(this.abas[0].id);
 
   constructor() {
     // Reage também quando a URL muda com a página já aberta (ex.: menu "Minha conta")

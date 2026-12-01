@@ -157,8 +157,9 @@ export class ApiService {
     return this.chamar(this.http.post(`${this.base}/auth/redefinir`, { token, senha }));
   }
 
-  trocarMinhaSenha(senhaAtual: string, novaSenha: string): Promise<unknown> {
-    return this.chamar(this.http.post(`${this.base}/auth/senha`, { senhaAtual, novaSenha }));
+  /** Troca a senha. Os outros aparelhos são desconectados; a API devolve um login novo para este. */
+  trocarMinhaSenha(senhaAtual: string, novaSenha: string): Promise<Sessao> {
+    return this.chamar(this.http.post<Sessao>(`${this.base}/auth/senha`, { senhaAtual, novaSenha }));
   }
 
   // ------------------------------------------------------------------

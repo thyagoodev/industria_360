@@ -1,7 +1,7 @@
 <div class="page">
   <app-page-header title="Chamados" icon="chamado" subtitle="Abertura e triagem de solicitações de manutenção">
     <button class="btn" (click)="exportar()"><app-icon name="download" [size]="16" /> Exportar CSV</button>
-    <button class="btn btn-primary" (click)="novo()"><app-icon name="mais" [size]="16" /> Abrir chamado</button>
+    <button class="btn btn-primary" podeFazer="chamados:criar" (click)="novo()"><app-icon name="mais" [size]="16" /> Abrir chamado</button>
   </app-page-header>
 
   @if (criticosAbertos().length) {
@@ -68,14 +68,14 @@
               <td class="text-right">
                 <div class="actions">
                   @if (emAberto(c)) {
-                    <button class="icon-btn accent" title="Converter em ordem de serviço" (click)="abrirConversao(c)"><app-icon name="os" [size]="16" /></button>
+                    <button class="icon-btn accent" title="Converter em ordem de serviço" podeFazer="ordens-servico:criar" (click)="abrirConversao(c)"><app-icon name="os" [size]="16" /></button>
                     @if (c.status === 'Aberto') {
                       <button class="icon-btn" title="Colocar em análise" (click)="alterarStatus(c, 'Em análise')"><app-icon name="busca" [size]="15" /></button>
                     }
                     <button class="icon-btn success" title="Marcar como resolvido" (click)="alterarStatus(c, 'Resolvido')"><app-icon name="check" [size]="16" /></button>
                   }
                   <button class="icon-btn" title="Detalhes" (click)="detalheId.set(c.id)"><app-icon name="ver" [size]="16" /></button>
-                  <button class="icon-btn" title="Editar" (click)="editar(c)"><app-icon name="editar" [size]="16" /></button>
+                  <button class="icon-btn" title="Editar" podeFazer="chamados:editar" (click)="editar(c)"><app-icon name="editar" [size]="16" /></button>
                 </div>
               </td>
             </tr>
@@ -216,12 +216,12 @@
       @if (c.ordemServicoId) { <div class="item"><dt>Ordem de serviço</dt><dd><button class="link-btn" (click)="verOS(c)">{{ numeroOS(c.ordemServicoId) }}</button></dd></div> }
     </dl>
     <div modal-footer>
-      <button class="btn btn-ghost danger-txt" (click)="excluir(c)"><app-icon name="excluir" [size]="16" /> Excluir</button>
+      <button class="btn btn-ghost danger-txt" podeFazer="chamados:excluir" (click)="excluir(c)"><app-icon name="excluir" [size]="16" /> Excluir</button>
       @if (emAberto(c)) {
         <button class="btn" (click)="cancelar(c)">Cancelar chamado</button>
-        <button class="btn btn-primary" (click)="abrirConversao(c)"><app-icon name="os" [size]="16" /> Converter em OS</button>
+        <button class="btn btn-primary" podeFazer="ordens-servico:criar" (click)="abrirConversao(c)"><app-icon name="os" [size]="16" /> Converter em OS</button>
       } @else {
-        <button class="btn btn-primary" (click)="editar(c)"><app-icon name="editar" [size]="16" /> Editar</button>
+        <button class="btn btn-primary" podeFazer="chamados:editar" (click)="editar(c)"><app-icon name="editar" [size]="16" /> Editar</button>
       }
     </div>
   </app-modal>

@@ -40,7 +40,8 @@ CREATE TABLE IF NOT EXISTS usuarios (
   perfil           VARCHAR(40)  NOT NULL,
   ativo            TINYINT(1)   NOT NULL DEFAULT 1,
   dono_plataforma  TINYINT(1)   NOT NULL DEFAULT 0,
-  criado_em        DATETIME(3)  NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  sessao_versao    INT UNSIGNED NOT NULL DEFAULT 0,   -- sobe quando a senha muda: derruba os logins abertos
+  criado_em       DATETIME(3)  NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   CONSTRAINT fk_usuario_empresa FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE
 );
 

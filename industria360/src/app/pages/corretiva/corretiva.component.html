@@ -1,7 +1,7 @@
 <div class="page">
   <app-page-header title="Manutenção Corretiva" icon="ferramenta" subtitle="Registro de falhas, diagnóstico, reparo e acompanhamento do tempo de parada">
     <button class="btn" (click)="exportar()"><app-icon name="download" [size]="16" /> Exportar CSV</button>
-    <button class="btn btn-primary" (click)="novo()"><app-icon name="mais" [size]="16" /> Registrar falha</button>
+    <button class="btn btn-primary" podeFazer="corretivas:criar" (click)="novo()"><app-icon name="mais" [size]="16" /> Registrar falha</button>
   </app-page-header>
 
   <div class="kpis">
@@ -76,11 +76,11 @@
               <td class="text-right">
                 <div class="actions">
                   @if (c.status !== 'Concluída') {
-                    <button class="icon-btn success" title="Registrar andamento" (click)="abrirAndamento(c)"><app-icon name="atividade" [size]="16" /></button>
+                    <button class="icon-btn success" title="Registrar andamento" podeFazer="corretivas:editar" (click)="abrirAndamento(c)"><app-icon name="atividade" [size]="16" /></button>
                   }
                   <button class="icon-btn accent" [title]="c.ordemServicoId ? 'Ver OS ' + numeroOS(c.ordemServicoId) : 'Gerar ordem de serviço'" (click)="gerarOS(c)"><app-icon name="os" [size]="16" /></button>
                   <button class="icon-btn" title="Detalhes e linha do tempo" (click)="detalheId.set(c.id)"><app-icon name="historico" [size]="16" /></button>
-                  <button class="icon-btn" title="Editar" (click)="editar(c)"><app-icon name="editar" [size]="16" /></button>
+                  <button class="icon-btn" title="Editar" podeFazer="corretivas:editar" (click)="editar(c)"><app-icon name="editar" [size]="16" /></button>
                 </div>
               </td>
             </tr>
@@ -233,9 +233,9 @@
       </div>
     </div>
     <div modal-footer>
-      <button class="btn btn-ghost danger-txt" (click)="excluir(c)"><app-icon name="excluir" [size]="16" /> Excluir</button>
-      <button class="btn" (click)="editar(c)"><app-icon name="editar" [size]="16" /> Editar</button>
-      @if (c.status !== 'Concluída') { <button class="btn btn-primary" (click)="abrirAndamento(c)"><app-icon name="atividade" [size]="16" /> Registrar andamento</button> }
+      <button class="btn btn-ghost danger-txt" podeFazer="corretivas:excluir" (click)="excluir(c)"><app-icon name="excluir" [size]="16" /> Excluir</button>
+      <button class="btn" podeFazer="corretivas:editar" (click)="editar(c)"><app-icon name="editar" [size]="16" /> Editar</button>
+      @if (c.status !== 'Concluída') { <button class="btn btn-primary" podeFazer="corretivas:editar" (click)="abrirAndamento(c)"><app-icon name="atividade" [size]="16" /> Registrar andamento</button> }
     </div>
   </app-modal>
 }

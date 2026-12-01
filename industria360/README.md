@@ -58,6 +58,26 @@ npm run build
 | Sugestões | Usuários relatam erros e sugerem melhorias; a administração responde |
 | Configurações | Empresa/unidade, setores, categorias, especialidades, prioridades (cor + SLA), usuários, tema claro/escuro, backup/restauração |
 
+### Perfis e permissões
+
+| Perfil | Pode |
+|---|---|
+| **Administrador** | Tudo: configurações da empresa, usuários, backup, financeiro |
+| **Planejamento** | Criar, editar e excluir equipamentos, OS, chamados, preventivas, corretivas, estoque e técnicos |
+| **Técnico** | Ver tudo; editar registros existentes (andamento/conclusão de OS e corretivas, execução de preventiva, entrada e saída de peças); abrir chamados e registrar falhas; não exclui |
+| **Operador** | Ver tudo; abrir chamados |
+
+A regra é conferida pela **API** (`api/src/permissoes.js`); o site só esconde os botões
+(`core/constants/permissoes.ts` e a diretiva `podeFazer`). Fora o Administrador, em Configurações cada usuário vê
+apenas **Minha conta**; o tema claro/escuro escolhido por eles fica salvo só no navegador.
+
+### Segurança do login
+
+* Senhas com hash **bcrypt**; login por token **JWT** válido por 7 dias.
+* **5 senhas erradas** seguidas no mesmo e-mail (ou 20 vindas do mesmo endereço) bloqueiam o login por **15 minutos**.
+* Trocar a senha (ou redefinir pelo "Esqueci minha senha", ou o Administrador definir uma nova) **desconecta todos os
+  aparelhos** que estavam com a conta aberta.
+
 ### Assinatura e limites
 
 * Empresa nova: plano mais barato em **teste grátis de 14 dias**.

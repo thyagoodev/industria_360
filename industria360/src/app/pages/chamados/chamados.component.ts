@@ -1,3 +1,4 @@
+import { PodeFazerDirective } from '../../shared/directives/pode.directive';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -19,7 +20,7 @@ import { ListaVaziaComponent } from '../../shared/components/lista-vazia.compone
 @Component({
   selector: 'app-chamados',
   standalone: true,
-  imports: [ListaVaziaComponent, ReactiveFormsModule, FormsModule, DatePipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
+  imports: [PodeFazerDirective, ListaVaziaComponent, ReactiveFormsModule, FormsModule, DatePipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './chamados.component.html',
   styleUrl: './chamados.component.css',

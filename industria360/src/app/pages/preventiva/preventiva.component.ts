@@ -1,3 +1,4 @@
+import { PodeFazerDirective } from '../../shared/directives/pode.directive';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -22,7 +23,7 @@ interface LinhaPreventiva extends Preventiva {
 @Component({
   selector: 'app-preventiva',
   standalone: true,
-  imports: [ReactiveFormsModule, FormsModule, DatePipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
+  imports: [PodeFazerDirective, ReactiveFormsModule, FormsModule, DatePipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './preventiva.component.html',
   styleUrl: './preventiva.component.css',

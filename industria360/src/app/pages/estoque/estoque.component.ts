@@ -1,3 +1,4 @@
+import { PodeFazerDirective } from '../../shared/directives/pode.directive';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -15,7 +16,7 @@ import { ListaVaziaComponent } from '../../shared/components/lista-vazia.compone
 @Component({
   selector: 'app-estoque',
   standalone: true,
-  imports: [ListaVaziaComponent, ReactiveFormsModule, FormsModule, DatePipe, DecimalPipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
+  imports: [PodeFazerDirective, ListaVaziaComponent, ReactiveFormsModule, FormsModule, DatePipe, DecimalPipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './estoque.component.html',
   styleUrl: './estoque.component.css',

@@ -7,7 +7,7 @@
       <button class="btn" (click)="recarregar()" [disabled]="carregando()"><app-icon name="recarregar" [size]="16" /> Atualizar</button>
     </app-page-header>
 
-    <div class="kpi-grid">
+    <div class="kpi-grid kpi-4">
       <app-kpi-card label="Faturamento mensal (MRR)" [value]="brl(kpis().mrr)" icon="tendencia" tone="success" hint="Soma das assinaturas ativas" />
       <app-kpi-card label="Assinantes ativos" [value]="kpis().ativos" icon="fabrica" tone="info" [hint]="kpis().teste + ' em teste grátis'" />
       <app-kpi-card label="Recebido no mês" [value]="brl(kpis().recebidoMes)" icon="check-circulo" tone="success" hint="Faturas pagas neste mês" />
@@ -22,7 +22,7 @@
     }
     @if (kpis().informadas) {
       <div class="alert alert-info mb-16"><app-icon name="check-circulo" [size]="16" />
-        <div><b>{{ kpis().informadas }} cliente(s) avisaram que pagaram.</b> Confira no extrato do banco e registre o pagamento.
+        <div><b>{{ kpis().informadas === 1 ? '1 cliente avisou que pagou.' : kpis().informadas + ' clientes avisaram que pagaram.' }}</b> Confira no extrato do banco e registre o pagamento.
           <a href="javascript:void(0)" (click)="aba.set('faturas'); filtroFatura.set('Pagamento informado')">Ver faturas</a></div></div>
     }
 

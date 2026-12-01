@@ -1,7 +1,7 @@
 <div class="page">
   <app-page-header title="Equipamentos" icon="equipamento" subtitle="Cadastro e gestão dos ativos industriais da unidade">
     <button class="btn" (click)="exportar()"><app-icon name="download" [size]="16" /> Exportar CSV</button>
-    <button class="btn btn-primary" (click)="novo()"><app-icon name="mais" [size]="16" /> Novo equipamento</button>
+    <button class="btn btn-primary" podeFazer="equipamentos:criar" (click)="novo()"><app-icon name="mais" [size]="16" /> Novo equipamento</button>
   </app-page-header>
 
   <!-- Filtro rápido por situação -->
@@ -69,9 +69,9 @@
               <td class="text-right">
                 <div class="actions">
                   <button class="icon-btn" title="Visualizar detalhes" (click)="detalhe.set(e)"><app-icon name="ver" [size]="16" /></button>
-                  <button class="icon-btn accent" title="Abrir ordem de serviço" (click)="abrirOS(e)"><app-icon name="os" [size]="16" /></button>
-                  <button class="icon-btn" title="Editar" (click)="editar(e)"><app-icon name="editar" [size]="16" /></button>
-                  <button class="icon-btn danger" title="Excluir" (click)="excluir(e)"><app-icon name="excluir" [size]="16" /></button>
+                  <button class="icon-btn accent" title="Abrir ordem de serviço" podeFazer="ordens-servico:criar" (click)="abrirOS(e)"><app-icon name="os" [size]="16" /></button>
+                  <button class="icon-btn" title="Editar" podeFazer="equipamentos:editar" (click)="editar(e)"><app-icon name="editar" [size]="16" /></button>
+                  <button class="icon-btn danger" title="Excluir" podeFazer="equipamentos:excluir" (click)="excluir(e)"><app-icon name="excluir" [size]="16" /></button>
                 </div>
               </td>
             </tr>
@@ -221,9 +221,9 @@
     </div>
 
     <div modal-footer>
-      <button class="btn btn-ghost danger-txt" (click)="excluir(e)"><app-icon name="excluir" [size]="16" /> Excluir</button>
-      <button class="btn" (click)="abrirOS(e)"><app-icon name="os" [size]="16" /> Abrir OS</button>
-      <button class="btn btn-primary" (click)="editar(e)"><app-icon name="editar" [size]="16" /> Editar</button>
+      <button class="btn btn-ghost danger-txt" podeFazer="equipamentos:excluir" (click)="excluir(e)"><app-icon name="excluir" [size]="16" /> Excluir</button>
+      <button class="btn" podeFazer="ordens-servico:criar" (click)="abrirOS(e)"><app-icon name="os" [size]="16" /> Abrir OS</button>
+      <button class="btn btn-primary" podeFazer="equipamentos:editar" (click)="editar(e)"><app-icon name="editar" [size]="16" /> Editar</button>
     </div>
   </app-modal>
 }

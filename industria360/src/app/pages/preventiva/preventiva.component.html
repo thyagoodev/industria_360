@@ -1,7 +1,7 @@
 <div class="page">
   <app-page-header title="Manutenção Preventiva" icon="calendario" subtitle="Programação, execução e controle de vencimentos dos planos preventivos">
     <button class="btn" (click)="exportar()"><app-icon name="download" [size]="16" /> Exportar CSV</button>
-    <button class="btn btn-primary" (click)="novo()"><app-icon name="mais" [size]="16" /> Nova programação</button>
+    <button class="btn btn-primary" podeFazer="preventivas:criar" (click)="novo()"><app-icon name="mais" [size]="16" /> Nova programação</button>
   </app-page-header>
 
   <div class="summary">
@@ -62,13 +62,13 @@
               <td class="text-right">
                 <div class="actions">
                   @if (p.situacao === 'Ativo') {
-                    <button class="icon-btn success" title="Registrar execução" (click)="abrirExecucao(p)"><app-icon name="check" [size]="16" /></button>
-                    <button class="icon-btn accent" title="Gerar ordem de serviço" (click)="gerarOS(p)"><app-icon name="os" [size]="16" /></button>
+                    <button class="icon-btn success" title="Registrar execução" podeFazer="preventivas:editar" (click)="abrirExecucao(p)"><app-icon name="check" [size]="16" /></button>
+                    <button class="icon-btn accent" title="Gerar ordem de serviço" podeFazer="ordens-servico:criar" (click)="gerarOS(p)"><app-icon name="os" [size]="16" /></button>
                   }
                   <button class="icon-btn" [title]="p.situacao === 'Ativo' ? 'Suspender plano' : 'Reativar plano'" (click)="alternarSituacao(p)">
                     <app-icon [name]="p.situacao === 'Ativo' ? 'pausa' : 'play'" [size]="15" />
                   </button>
-                  <button class="icon-btn" title="Editar" (click)="editar(p)"><app-icon name="editar" [size]="16" /></button>
+                  <button class="icon-btn" title="Editar" podeFazer="preventivas:editar" (click)="editar(p)"><app-icon name="editar" [size]="16" /></button>
                 </div>
               </td>
             </tr>
@@ -195,9 +195,9 @@
       } @empty { <li class="muted">Nenhuma execução registrada.</li> }
     </ul>
     <div modal-footer>
-      <button class="btn btn-ghost danger-txt" (click)="excluir(p)"><app-icon name="excluir" [size]="16" /> Excluir</button>
-      <button class="btn" (click)="editar(p)"><app-icon name="editar" [size]="16" /> Editar</button>
-      @if (p.situacao === 'Ativo') { <button class="btn btn-success" (click)="abrirExecucao(p)"><app-icon name="check" [size]="16" /> Registrar execução</button> }
+      <button class="btn btn-ghost danger-txt" podeFazer="preventivas:excluir" (click)="excluir(p)"><app-icon name="excluir" [size]="16" /> Excluir</button>
+      <button class="btn" podeFazer="preventivas:editar" (click)="editar(p)"><app-icon name="editar" [size]="16" /> Editar</button>
+      @if (p.situacao === 'Ativo') { <button class="btn btn-success" podeFazer="preventivas:editar" (click)="abrirExecucao(p)"><app-icon name="check" [size]="16" /> Registrar execução</button> }
     </div>
   </app-modal>
 }

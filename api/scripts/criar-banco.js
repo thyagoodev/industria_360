@@ -50,6 +50,7 @@ async function main() {
     await garantirColuna('faturas', 'informado_em', 'DATETIME(3) NULL AFTER forma_pagamento');
     await garantirColuna('faturas', 'informado_forma', 'VARCHAR(40) NULL AFTER informado_em');
     await garantirColuna('faturas', 'informado_obs', 'VARCHAR(255) NULL AFTER informado_forma');
+    await garantirColuna('usuarios', 'sessao_versao', 'INT UNSIGNED NOT NULL DEFAULT 0 AFTER dono_plataforma');
     console.log('Banco e tabelas OK.');
 
     const [[{ n }]] = await conn.query('SELECT COUNT(*) AS n FROM industria360.usuarios');

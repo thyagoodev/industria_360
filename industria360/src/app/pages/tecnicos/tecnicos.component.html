@@ -1,7 +1,7 @@
 <div class="page">
   <app-page-header title="Técnicos e Equipe" icon="equipe" subtitle="Profissionais de manutenção, especialidades e disponibilidade">
     <button class="btn" (click)="exportar()"><app-icon name="download" [size]="16" /> Exportar CSV</button>
-    <button class="btn btn-primary" (click)="novo()"><app-icon name="mais" [size]="16" /> Novo técnico</button>
+    <button class="btn btn-primary" podeFazer="tecnicos:criar" (click)="novo()"><app-icon name="mais" [size]="16" /> Novo técnico</button>
   </app-page-header>
 
   <div class="chips">
@@ -60,8 +60,8 @@
             <select class="select sm" [ngModel]="t.situacao" (ngModelChange)="alterarSituacao(t, $event)" aria-label="Alterar situação">
               @for (s of situacoes; track s) { <option [value]="s">{{ s }}</option> }
             </select>
-            <button class="icon-btn" title="Editar" (click)="editar(t)"><app-icon name="editar" [size]="16" /></button>
-            <button class="icon-btn danger" title="Excluir" (click)="excluir(t)"><app-icon name="excluir" [size]="16" /></button>
+            <button class="icon-btn" title="Editar" podeFazer="tecnicos:editar" (click)="editar(t)"><app-icon name="editar" [size]="16" /></button>
+            <button class="icon-btn danger" title="Excluir" podeFazer="tecnicos:excluir" (click)="excluir(t)"><app-icon name="excluir" [size]="16" /></button>
           </div>
         </div>
       } @empty {
@@ -85,8 +85,8 @@
                 <td class="mono text-center">{{ t.osAtivas }}</td>
                 <td><app-badge [value]="t.situacao" /></td>
                 <td class="text-right"><div class="actions">
-                  <button class="icon-btn" title="Editar" (click)="editar(t)"><app-icon name="editar" [size]="16" /></button>
-                  <button class="icon-btn danger" title="Excluir" (click)="excluir(t)"><app-icon name="excluir" [size]="16" /></button>
+                  <button class="icon-btn" title="Editar" podeFazer="tecnicos:editar" (click)="editar(t)"><app-icon name="editar" [size]="16" /></button>
+                  <button class="icon-btn danger" title="Excluir" podeFazer="tecnicos:excluir" (click)="excluir(t)"><app-icon name="excluir" [size]="16" /></button>
                 </div></td>
               </tr>
             } @empty {

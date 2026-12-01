@@ -1,3 +1,4 @@
+import { PodeFazerDirective } from '../../shared/directives/pode.directive';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -16,7 +17,7 @@ import { ListaVaziaComponent } from '../../shared/components/lista-vazia.compone
 @Component({
   selector: 'app-tecnicos',
   standalone: true,
-  imports: [ListaVaziaComponent, ReactiveFormsModule, FormsModule, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
+  imports: [PodeFazerDirective, ListaVaziaComponent, ReactiveFormsModule, FormsModule, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './tecnicos.component.html',
   styleUrl: './tecnicos.component.css',

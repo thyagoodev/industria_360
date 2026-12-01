@@ -109,6 +109,8 @@ export class OrdemServicoService extends BaseCrudService<OrdemServico> {
   /** Marca automaticamente como "Atrasada" as OS com prazo vencido. */
   verificarAtrasos(): number {
     if (!this.config.config().atrasoAutomaticoOS) return 0;
+    // Operador não altera OS: a marcação é feita quando alguém com permissão abrir o sistema
+    if (!this.acesso.pode('ordens-servico', 'editar')) return 0;
     const vencidas = this._itens().filter(o => this.prazoVencido(o) && o.status !== 'Atrasada');
     if (!vencidas.length) return 0;
     const agora = agoraISO();

@@ -33,3 +33,6 @@
 
 .section-h { font-size: 16px; margin: 4px 0 12px; }
 .pad-h { padding: 16px 18px 0; }
+
+/* 4 cartões lado a lado (sem deixar um sozinho na linha de baixo) */
+.kpi-grid.kpi-4 { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }

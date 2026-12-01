@@ -22,6 +22,7 @@ const financeiro = require('./financeiro');
 const { enviarEmail } = require('./email');
 
 const VALIDADE_REDEFINICAO_MIN = 60;
+const escaparHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const hashToken = t => crypto.createHash('sha256').update(String(t)).digest('hex');
 
 const PERFIL_ADMIN = 'Administrador';
@@ -59,9 +60,55 @@ function publico(u) {
 
 const SQL_USUARIO = `SELECT u.*, e.nome AS empresa_nome FROM usuarios u JOIN empresas e ON e.id = u.empresa_id`;
 
+/**
+ * O token leva a "versão da sessão" do usuário. Quando a senha muda (ou o usuário é
+ * desativado), a versão sobe e todos os logins abertos com a versão antiga deixam de valer.
+ */
 function emitirToken(u) {
-  return jwt.sign({ sub: u.id }, SEGREDO, { expiresIn: VALIDADE_TOKEN });
+  return jwt.sign({ sub: u.id, v: u.sessao_versao ?? 0 }, SEGREDO, { expiresIn: VALIDADE_TOKEN });
 }
+
+/** Encerra todos os logins abertos do usuário (em outros computadores/celulares). */
+function encerrarSessoes(executor, usuarioId) {
+  return executor.query('UPDATE usuarios SET sessao_versao = sessao_versao + 1 WHERE id = ?', [usuarioId]);
+}
+
+// ---------------------------------------------------------------------
+// Limite de tentativas de login (contra quem tenta adivinhar a senha)
+//  - 5 erros seguidos no mesmo e-mail  → e-mail bloqueado por 15 minutos
+//  - 20 erros vindos do mesmo endereço → endereço bloqueado por 15 minutos
+// Fica na memória da API: reiniciar a API zera a contagem.
+// ---------------------------------------------------------------------
+const JANELA_MS = 15 * 60 * 1000;
+const LIMITE_EMAIL = 5;
+const LIMITE_IP = 20;
+const falhas = new Map(); // chave → { n, desde }
+
+function tentativa(chave) {
+  const f = falhas.get(chave);
+  if (f && Date.now() - f.desde > JANELA_MS) { falhas.delete(chave); return undefined; }
+  return f;
+}
+
+function conferirBloqueio(email, ip) {
+  for (const [chave, limite] of [[`e:${email}`, LIMITE_EMAIL], [`ip:${ip}`, LIMITE_IP]]) {
+    const f = tentativa(chave);
+    if (f && f.n >= limite) {
+      const min = Math.max(1, Math.ceil((f.desde + JANELA_MS - Date.now()) / 60000));
+      throw new ErroApi(429, `Muitas tentativas de login erradas. Tente de novo em ${min} minuto(s) ou use "Esqueci minha senha".`);
+    }
+  }
+}
+
+function registrarFalha(email, ip) {
+  for (const chave of [`e:${email}`, `ip:${ip}`]) {
+    const f = tentativa(chave);
+    if (f) f.n++; else falhas.set(chave, { n: 1, desde: Date.now() });
+  }
+}
+
+// Limpa as contagens vencidas a cada 15 minutos (sem segurar a API aberta)
+setInterval(() => { for (const chave of falhas.keys()) tentativa(chave); }, JANELA_MS).unref();
 
 /**
  * Exige login. Confere o usuário no banco a cada requisição, para que
@@ -78,6 +125,7 @@ const exigirLogin = rota(async (req, res, next) => {
   }
   const [[u]] = await pool.query(`${SQL_USUARIO} WHERE u.id = ? AND u.ativo = 1`, [dados.sub]);
   if (!u) return res.status(401).json({ erro: 'Usuário desativado ou inexistente.' });
+  if ((dados.v ?? 0) !== (u.sessao_versao ?? 0)) return res.status(401).json({ erro: 'Sua senha foi alterada. Entre novamente.' });
   req.usuario = publico(u);
   next();
 });
@@ -128,10 +176,14 @@ publicas.post('/auth/cadastro', rota(async (req, res) => {
 publicas.post('/auth/login', rota(async (req, res) => {
   const email = normalizarEmail(req.body?.email);
   const senha = String(req.body?.senha ?? '');
+  const ip = req.ip || req.socket?.remoteAddress || '?';
+  conferirBloqueio(email, ip);
   const [[u]] = await pool.query(`${SQL_USUARIO} WHERE u.email = ?`, [email]);
   if (!u || !(await bcrypt.compare(senha, u.senha_hash))) {
+    registrarFalha(email, ip);
     return res.status(401).json({ erro: 'E-mail ou senha inválidos.' });
   }
+  falhas.delete(`e:${email}`);
   if (!u.ativo) return res.status(403).json({ erro: 'Este usuário foi desativado. Fale com o administrador da sua empresa.' });
   res.json({ token: emitirToken(u), usuario: publico(u) });
 }));
@@ -164,7 +216,7 @@ publicas.post('/auth/esqueci', rota(async (req, res) => {
           assunto: 'INDUSTRIA360 – criar nova senha',
           texto: `Olá, ${u.nome}.\n\nRecebemos um pedido para criar uma nova senha no INDUSTRIA360.\n`
             + `Abra o link abaixo (vale por 1 hora):\n${link}\n\nSe não foi você, ignore este e-mail: sua senha continua a mesma.`,
-          html: `<p>Olá, ${u.nome}.</p><p>Recebemos um pedido para criar uma nova senha no <b>INDUSTRIA360</b>.</p>`
+          html: `<p>Olá, ${escaparHtml(u.nome)}.</p><p>Recebemos um pedido para criar uma nova senha no <b>INDUSTRIA360</b>.</p>`
             + `<p><a href="${link}">Clique aqui para criar a nova senha</a> (vale por 1 hora).</p>`
             + `<p>Se não foi você, ignore este e-mail: sua senha continua a mesma.</p>`,
         });
@@ -190,6 +242,7 @@ publicas.post('/auth/redefinir', rota(async (req, res) => {
     if (!r) throw new ErroApi(400, 'Este link é inválido ou já expirou. Peça um novo em "Esqueci minha senha".');
     await conn.query('UPDATE usuarios SET senha_hash = ? WHERE id = ?', [await bcrypt.hash(senha, 10), r.usuario_id]);
     await conn.query('UPDATE redefinicoes_senha SET usado_em = NOW(3) WHERE id = ?', [r.id]);
+    await encerrarSessoes(conn, r.usuario_id);
   });
   res.status(204).end();
 }));
@@ -208,7 +261,10 @@ privadas.post('/auth/senha', rota(async (req, res) => {
   const [[u]] = await pool.query('SELECT senha_hash FROM usuarios WHERE id = ?', [req.usuario.id]);
   if (!(await bcrypt.compare(atual, u.senha_hash))) throw new ErroApi(400, 'A senha atual está incorreta.');
   await pool.query('UPDATE usuarios SET senha_hash = ? WHERE id = ?', [await bcrypt.hash(nova, 10), req.usuario.id]);
-  res.status(204).end();
+  // Desconecta os outros aparelhos e devolve um login novo para quem trocou a senha continuar usando
+  await encerrarSessoes(pool, req.usuario.id);
+  const [[atualizado]] = await pool.query(`${SQL_USUARIO} WHERE u.id = ?`, [req.usuario.id]);
+  res.json({ token: emitirToken(atualizado), usuario: publico(atualizado) });
 }));
 
 privadas.get('/usuarios', exigirAdmin, rota(async (req, res) => {
@@ -278,6 +334,8 @@ privadas.patch('/usuarios/:id', exigirAdmin, rota(async (req, res) => {
   if (cols.length) {
     await pool.query(`UPDATE usuarios SET ${cols.map(c => `\`${c}\` = ?`).join(', ')} WHERE id = ?`, [...Object.values(mudancas), id]);
   }
+  // Senha trocada pelo Administrador: o usuário precisa entrar de novo com a senha nova
+  if (mudancas.senha_hash) await encerrarSessoes(pool, id);
   res.status(204).end();
 }));
 

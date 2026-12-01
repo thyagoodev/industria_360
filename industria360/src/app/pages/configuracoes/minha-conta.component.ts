@@ -70,8 +70,8 @@ export class MinhaContaComponent {
     if (v.nova !== v.confirmacao) return this.erro.set('A confirmação não confere com a nova senha.');
     this.salvando.set(true);
     try {
-      await this.api.trocarMinhaSenha(v.atual, v.nova);
-      this.notif.sucesso('Use a nova senha no próximo acesso.', 'Senha alterada');
+      this.auth.atualizarSessao(await this.api.trocarMinhaSenha(v.atual, v.nova));
+      this.notif.sucesso('Use a nova senha no próximo acesso. Os outros computadores e celulares foram desconectados.', 'Senha alterada');
       this.form.reset();
     } catch (e) {
       this.erro.set(e instanceof Error ? e.message : 'Não foi possível trocar a senha.');

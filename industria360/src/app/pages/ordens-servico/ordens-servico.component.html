@@ -1,7 +1,7 @@
 <div class="page">
   <app-page-header title="Ordens de Serviço" icon="os" subtitle="Planejamento, execução e histórico das ordens de manutenção">
     <button class="btn" (click)="exportar()"><app-icon name="download" [size]="16" /> Exportar CSV</button>
-    <button class="btn btn-primary" (click)="novo()"><app-icon name="mais" [size]="16" /> Nova OS</button>
+    <button class="btn btn-primary" podeFazer="ordens-servico:criar" (click)="novo()"><app-icon name="mais" [size]="16" /> Nova OS</button>
   </app-page-header>
 
   <div class="summary">
@@ -76,9 +76,9 @@
                   @if (o.status === 'Em execução') {
                     <button class="icon-btn success" title="Concluir" (click)="concluir(o)"><app-icon name="check" [size]="16" /></button>
                   }
-                  <button class="icon-btn" title="Alterar status" (click)="abrirStatus(o)"><app-icon name="movimentar" [size]="15" /></button>
+                  <button class="icon-btn" title="Alterar status" podeFazer="ordens-servico:editar" (click)="abrirStatus(o)"><app-icon name="movimentar" [size]="15" /></button>
                   <button class="icon-btn" title="Histórico e detalhes" (click)="detalheId.set(o.id)"><app-icon name="historico" [size]="16" /></button>
-                  <button class="icon-btn" title="Editar" (click)="editar(o)"><app-icon name="editar" [size]="16" /></button>
+                  <button class="icon-btn" title="Editar" podeFazer="ordens-servico:editar" (click)="editar(o)"><app-icon name="editar" [size]="16" /></button>
                 </div>
               </td>
             </tr>
@@ -211,9 +211,9 @@
       </div>
     </div>
     <div modal-footer>
-      <button class="btn btn-ghost danger-txt" (click)="excluir(o)"><app-icon name="excluir" [size]="16" /> Excluir</button>
-      <button class="btn" (click)="abrirStatus(o)"><app-icon name="movimentar" [size]="16" /> Alterar status</button>
-      <button class="btn btn-primary" (click)="editar(o)"><app-icon name="editar" [size]="16" /> Editar</button>
+      <button class="btn btn-ghost danger-txt" podeFazer="ordens-servico:excluir" (click)="excluir(o)"><app-icon name="excluir" [size]="16" /> Excluir</button>
+      <button class="btn" podeFazer="ordens-servico:editar" (click)="abrirStatus(o)"><app-icon name="movimentar" [size]="16" /> Alterar status</button>
+      <button class="btn btn-primary" podeFazer="ordens-servico:editar" (click)="editar(o)"><app-icon name="editar" [size]="16" /> Editar</button>
     </div>
   </app-modal>
 }

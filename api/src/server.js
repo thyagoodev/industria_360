@@ -32,6 +32,7 @@ const { pool, config } = require('./db');
 const repo = require('./repositorio');
 const auth = require('./auth');
 const financeiro = require('./financeiro');
+const permissoes = require('./permissoes');
 
 const app = express();
 app.use(cors());
@@ -74,7 +75,7 @@ app.post('/api/backup', auth.exigirAdmin, rota(async (req, res) => {
 }));
 
 app.get('/api/configuracao', rota(async (req, res) => res.json(await repo.obterConfiguracao(empresa(req)))));
-app.put('/api/configuracao', rota(async (req, res) => res.json(await repo.salvarConfiguracao(req.body, empresa(req)))));
+app.put('/api/configuracao', auth.exigirAdmin, rota(async (req, res) => res.json(await repo.salvarConfiguracao(req.body, empresa(req)))));
 
 // ---------------------------------------------------------------------
 // Sugestões: regras próprias
@@ -116,14 +117,21 @@ app.delete('/api/sugestoes/:id', rota(async (req, res) => {
 // ---------------------------------------------------------------------
 app.get('/api/:recurso', rota(async (req, res) => res.json(await repo.listar(req.params.recurso, empresa(req)))));
 app.get('/api/:recurso/:id', rota(async (req, res) => res.json(await repo.obter(req.params.recurso, req.params.id, empresa(req)))));
+/** Recusa a ação se o perfil do usuário não puder fazê-la (ver permissoes.js). */
+function exigirPermissao(req, acao) {
+  const { perfil } = req.usuario;
+  if (!permissoes.pode(perfil, req.params.recurso, acao)) throw new repo.ErroApi(403, permissoes.mensagemNegada(perfil, acao));
+}
+
 app.put('/api/:recurso/:id', rota(async (req, res) => {
+  const novo = (await repo.empresaDoRegistro(req.params.recurso, req.params.id)) === null;
+  exigirPermissao(req, novo ? 'criar' : 'editar');
   // Equipamento novo conta no limite do plano
-  if (req.params.recurso === 'equipamentos' && (await repo.empresaDoRegistro('equipamentos', req.params.id)) === null) {
-    await financeiro.verificarLimite(empresa(req), 'equipamentos');
-  }
+  if (novo && req.params.recurso === 'equipamentos') await financeiro.verificarLimite(empresa(req), 'equipamentos');
   res.json(await repo.salvar(req.params.recurso, req.params.id, req.body, empresa(req)));
 }));
 app.delete('/api/:recurso/:id', rota(async (req, res) => {
+  exigirPermissao(req, 'excluir');
   await repo.excluir(req.params.recurso, req.params.id, empresa(req));
   res.status(204).end();
 }));
