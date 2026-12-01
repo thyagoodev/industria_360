@@ -260,9 +260,12 @@ export class ApiService {
   /** Mensagem amigável a partir de um erro HTTP. */
   private mensagem(e: unknown): string {
     if (e instanceof HttpErrorResponse) {
-      if (e.status === 0 || e.status === 504) return 'Servidor (API) fora do ar.';
+      const foraDoAr = 'Servidor (API) desligado. Abra um terminal na pasta "api" e rode "npm start".';
+      if (e.status === 0 || e.status === 504) return foraDoAr;
       const erro = (e.error as { erro?: string } | null)?.erro;
       if (erro) return erro;
+      // Erro 500/502/503 sem a mensagem da API = o proxy do "npm start" não achou a API na porta 3000
+      if (e.status >= 500) return foraDoAr;
       if (e.status === 404) return 'API não encontrada.';
       return `Erro ${e.status} no servidor.`;
     }
