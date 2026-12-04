@@ -1,0 +1,32 @@
+{
+  // Liga a API e o site automaticamente quando a pasta é aberta no VS Code.
+  // Também dá para rodar na mão: Terminal → Executar Tarefa → "Iniciar tudo".
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "API (porta 3000)",
+      "type": "shell",
+      "command": "npm start",
+      "options": { "cwd": "${workspaceFolder}/api" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "industria360", "reveal": "always" }
+    },
+    {
+      "label": "Site (porta 4200)",
+      "type": "shell",
+      "command": "npm start",
+      "options": { "cwd": "${workspaceFolder}/industria360" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "industria360", "reveal": "always" }
+    },
+    {
+      "label": "Iniciar tudo",
+      "dependsOn": ["API (porta 3000)", "Site (porta 4200)"],
+      "dependsOrder": "parallel",
+      "problemMatcher": [],
+      "runOptions": { "runOn": "folderOpen" }
+    }
+  ]
+}

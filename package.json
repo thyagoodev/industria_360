@@ -1,0 +1,11 @@
+{
+  "name": "industria360-raiz",
+  "private": true,
+  "description": "Atalhos para rodar o INDUSTRIA360 a partir da pasta principal.",
+  "scripts": {
+    "start": "npm --prefix api start",
+    "site": "npm --prefix industria360 start",
+    "build": "npm --prefix industria360 run build",
+    "compartilhar": "npm run build && npm start"
+  }
+}

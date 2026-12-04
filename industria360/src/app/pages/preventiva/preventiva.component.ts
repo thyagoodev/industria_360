@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { DatePipe } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { BadgeComponent, EmptyStateComponent, IconComponent, ModalComponent, PageHeaderComponent } from '../../shared/components';
+import { BadgeComponent, EmptyStateComponent, IconComponent, ModalComponent, PageHeaderComponent, SegurancaNrComponent } from '../../shared/components';
 import {
   ConfirmacaoService, ConfiguracaoService, EquipamentoService, NotificacaoService, OrdemServicoService,
   PreventivaService, TecnicoService
@@ -23,7 +23,7 @@ interface LinhaPreventiva extends Preventiva {
 @Component({
   selector: 'app-preventiva',
   standalone: true,
-  imports: [PodeFazerDirective, ReactiveFormsModule, FormsModule, DatePipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
+  imports: [PodeFazerDirective, ReactiveFormsModule, FormsModule, DatePipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent, SegurancaNrComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './preventiva.component.html',
   styleUrl: './preventiva.component.css',

@@ -145,6 +145,11 @@
         <label for="obs">Observação para o histórico</label>
         <input id="obs" class="input" formControlName="observacao" placeholder="Opcional" />
       </div>
+      @if (form.controls.equipamentoId.value) {
+        <div class="field full">
+          <app-seguranca-nr [tipo]="form.controls.tipo.value" [textos]="textosSegurancaForm()" [abrirAltos]="false" />
+        </div>
+      }
     </form>
     <div modal-footer>
       <button type="button" class="btn" (click)="formAberto.set(false)">Cancelar</button>
@@ -209,6 +214,9 @@
           }
         </ul>
       </div>
+    </div>
+    <div class="mt-16">
+      <app-seguranca-nr [tipo]="o.tipo" [textos]="eqSvc.textosSeguranca(o.equipamentoId).concat(o.descricao)" />
     </div>
     <div modal-footer>
       <button class="btn btn-ghost danger-txt" podeFazer="ordens-servico:excluir" (click)="excluir(o)"><app-icon name="excluir" [size]="16" /> Excluir</button>

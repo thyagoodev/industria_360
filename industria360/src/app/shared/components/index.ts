@@ -9,3 +9,4 @@ export * from './kpi-card.component';
 export * from './empty-state.component';
 export * from './chart.component';
 export * from './lista-editavel.component';
+export * from './seguranca-nr.component';

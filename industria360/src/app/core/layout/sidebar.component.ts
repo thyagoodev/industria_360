@@ -60,6 +60,7 @@ export class SidebarComponent {
     { titulo: 'Manutenção', itens: [
       { rota: '/preventiva', rotulo: 'Manutenção Preventiva', icone: 'calendario', contador: this.prevPendentes, tom: 'warning' },
       { rota: '/corretiva', rotulo: 'Manutenção Corretiva', icone: 'ferramenta' },
+      { rota: '/seguranca', rotulo: 'Segurança do Trabalho', icone: 'escudo' },
     ]},
     { titulo: 'Recursos', itens: [
       { rota: '/estoque', rotulo: 'Estoque e Peças', icone: 'estoque', contador: this.estoqueAlerta, tom: 'warning' },

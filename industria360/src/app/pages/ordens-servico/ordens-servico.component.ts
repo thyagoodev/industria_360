@@ -1,10 +1,10 @@
 import { PodeFazerDirective } from '../../shared/directives/pode.directive';
 import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { BadgeComponent, EmptyStateComponent, IconComponent, ModalComponent, PageHeaderComponent } from '../../shared/components';
+import { BadgeComponent, EmptyStateComponent, IconComponent, ModalComponent, PageHeaderComponent, SegurancaNrComponent } from '../../shared/components';
 import {
   ChamadoService, ConfirmacaoService, ConfiguracaoService, EquipamentoService, NotificacaoService,
   OrdemServicoService, TecnicoService
@@ -20,7 +20,7 @@ import { ListaVaziaComponent } from '../../shared/components/lista-vazia.compone
 @Component({
   selector: 'app-ordens-servico',
   standalone: true,
-  imports: [PodeFazerDirective, ListaVaziaComponent, ReactiveFormsModule, FormsModule, DatePipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
+  imports: [PodeFazerDirective, ListaVaziaComponent, ReactiveFormsModule, FormsModule, DatePipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent, SegurancaNrComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './ordens-servico.component.html',
   styleUrl: './ordens-servico.component.css',
@@ -92,6 +92,13 @@ export class OrdensServicoComponent implements OnInit {
     prazo: ['', Validators.required],
     status: ['Aberta' as StatusOS, Validators.required],
     observacao: [''],
+  });
+
+  /** Valores do formulário como signal: atualiza as NRs sugeridas enquanto o usuário preenche. */
+  private readonly valoresForm = toSignal(this.form.valueChanges, { initialValue: this.form.getRawValue() });
+  readonly textosSegurancaForm = computed(() => {
+    const v = this.valoresForm();
+    return [...this.eqSvc.textosSeguranca(v.equipamentoId), v.descricao];
   });
 
   readonly formStatus = this.fb.nonNullable.group({

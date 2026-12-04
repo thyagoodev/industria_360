@@ -45,6 +45,7 @@ export const routes: Routes = [
       { path: 'chamados', title: t('Chamados'), loadComponent: () => import('./pages/chamados/chamados.component').then(m => m.ChamadosComponent) },
       { path: 'preventiva', title: t('Manutenção Preventiva'), loadComponent: () => import('./pages/preventiva/preventiva.component').then(m => m.PreventivaComponent) },
       { path: 'corretiva', title: t('Manutenção Corretiva'), loadComponent: () => import('./pages/corretiva/corretiva.component').then(m => m.CorretivaComponent) },
+      { path: 'seguranca', title: t('Segurança do Trabalho'), loadComponent: () => import('./pages/seguranca/seguranca.component').then(m => m.SegurancaComponent) },
       { path: 'estoque', title: t('Estoque e Peças'), loadComponent: () => import('./pages/estoque/estoque.component').then(m => m.EstoqueComponent) },
       { path: 'tecnicos', title: t('Técnicos'), loadComponent: () => import('./pages/tecnicos/tecnicos.component').then(m => m.TecnicosComponent) },
       { path: 'relatorios', title: t('Relatórios'), loadComponent: () => import('./pages/relatorios/relatorios.component').then(m => m.RelatoriosComponent) },

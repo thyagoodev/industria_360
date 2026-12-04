@@ -163,6 +163,7 @@
         <label for="eobs">Observação</label>
         <textarea id="eobs" class="textarea" formControlName="observacao" placeholder="Resultado da inspeção, medições, anomalias…"></textarea>
       </div>
+      <div class="alert alert-warning"><app-icon name="escudo" [size]="16" /> Antes de liberar o equipamento (NR-12): retire os bloqueios, recoloque todas as proteções e teste a parada de emergência.</div>
       <div class="alert alert-info"><app-icon name="info" [size]="16" /> A próxima data será recalculada ({{ p.frequencia }}) e as datas de manutenção do equipamento serão atualizadas.</div>
     </form>
     <div modal-footer>
@@ -183,6 +184,9 @@
       <div class="item"><dt>Próxima manutenção</dt><dd>{{ p.proximaManutencao | date: 'dd/MM/yyyy' }} ({{ textoDias(p) }})</dd></div>
       <div class="item full"><dt>Observações</dt><dd>{{ p.observacoes || '—' }}</dd></div>
     </dl>
+    <div class="mt-16">
+      <app-seguranca-nr tipo="Preventiva" [textos]="eqSvc.textosSeguranca(p.equipamentoId).concat(p.tipoManutencao, p.observacoes)" />
+    </div>
     <hr class="divider" />
     <h4 class="h4"><app-icon name="historico" [size]="16" /> Execuções registradas ({{ p.execucoes.length }})</h4>
     <ul class="timeline">

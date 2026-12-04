@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { BadgeComponent, EmptyStateComponent, IconComponent, ModalComponent, PageHeaderComponent } from '../../shared/components';
+import { BadgeComponent, EmptyStateComponent, IconComponent, ModalComponent, PageHeaderComponent, SegurancaNrComponent } from '../../shared/components';
 import {
   ConfirmacaoService, ConfiguracaoService, CorretivaService, EquipamentoService, NotificacaoService,
   OrdemServicoService, TecnicoService
@@ -19,7 +19,7 @@ import { ListaVaziaComponent } from '../../shared/components/lista-vazia.compone
 @Component({
   selector: 'app-corretiva',
   standalone: true,
-  imports: [PodeFazerDirective, ListaVaziaComponent, ReactiveFormsModule, FormsModule, DatePipe, DecimalPipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent],
+  imports: [PodeFazerDirective, ListaVaziaComponent, ReactiveFormsModule, FormsModule, DatePipe, DecimalPipe, PageHeaderComponent, BadgeComponent, IconComponent, ModalComponent, EmptyStateComponent, SegurancaNrComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './corretiva.component.html',
   styleUrl: './corretiva.component.css',

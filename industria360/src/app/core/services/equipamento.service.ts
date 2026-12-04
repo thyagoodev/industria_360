@@ -48,6 +48,12 @@ export class EquipamentoService extends BaseCrudService<Equipamento> {
     return e ? `${e.codigo} · ${e.nome}` : 'Equipamento removido';
   }
 
+  /** Textos do equipamento usados para indicar as NRs de segurança (ver normas-seguranca.ts). */
+  textosSeguranca(id: string | null | undefined): string[] {
+    const e = this.obter(id);
+    return e ? [e.nome, e.categoria, e.descricao, e.localizacao] : [];
+  }
+
   nome(id: string | null | undefined): string {
     return this.obter(id)?.nome ?? 'Equipamento removido';
   }

@@ -194,6 +194,7 @@
       </div>
       @if (formAnd.controls.status.value === 'Concluída') {
         <label class="checkbox full"><input type="checkbox" formControlName="liberarEquipamento" /> Liberar equipamento (situação "Em operação" e última manutenção = hoje)</label>
+        <div class="alert alert-warning full"><app-icon name="escudo" [size]="16" /> Antes de liberar (NR-12): retire os bloqueios, recoloque todas as proteções e teste a parada de emergência e os intertravamentos.</div>
       }
     </form>
     <div modal-footer>
@@ -231,6 +232,9 @@
           }
         </ul>
       </div>
+    </div>
+    <div class="mt-16">
+      <app-seguranca-nr tipo="Corretiva" [textos]="eqSvc.textosSeguranca(c.equipamentoId).concat(c.descricaoFalha, c.causa, c.solucao)" />
     </div>
     <div modal-footer>
       <button class="btn btn-ghost danger-txt" podeFazer="corretivas:excluir" (click)="excluir(c)"><app-icon name="excluir" [size]="16" /> Excluir</button>
