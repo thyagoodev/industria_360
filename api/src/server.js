@@ -161,7 +161,8 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ erro: 'Erro interno no servidor.' });
 });
 
-const porta = Number(process.env.PORTA || 3000);
+// PORTA vem do api/.env; na hospedagem (Railway), a porta chega em PORT.
+const porta = Number(process.env.PORTA || process.env.PORT || 3000);
 app.listen(porta, async () => {
   console.log(`INDUSTRIA360 API rodando em http://localhost:${porta}`);
   try {

@@ -3,11 +3,14 @@ const mysql = require('mysql2/promise');
 
 require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 
+// DB_* vêm do api/.env (no computador). Na hospedagem (Railway), o MySQL de lá entrega
+// MYSQLHOST, MYSQLPORT, MYSQLUSER e MYSQLPASSWORD, usados quando DB_* não existe.
+// O nome do banco continua "industria360" (é o que o schema.sql cria).
 const config = {
-  host: process.env.DB_HOST || 'localhost',
-  port: Number(process.env.DB_PORTA || 3306),
-  user: process.env.DB_USUARIO || 'root',
-  password: process.env.DB_SENHA || '',
+  host: process.env.DB_HOST || process.env.MYSQLHOST || 'localhost',
+  port: Number(process.env.DB_PORTA || process.env.MYSQLPORT || 3306),
+  user: process.env.DB_USUARIO || process.env.MYSQLUSER || 'root',
+  password: process.env.DB_SENHA || process.env.MYSQLPASSWORD || '',
   database: process.env.DB_NOME || 'industria360',
 };
 

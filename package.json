@@ -2,11 +2,16 @@
   "name": "industria360-raiz",
   "private": true,
   "description": "Atalhos para rodar o INDUSTRIA360 a partir da pasta principal.",
+  "engines": {
+    "node": "20.x"
+  },
   "scripts": {
     "dev": "node dev.js",
     "start": "npm --prefix api start",
     "site": "npm --prefix industria360 start",
     "build": "npm --prefix industria360 run build",
-    "compartilhar": "npm run build && npm start"
+    "compartilhar": "npm run build && npm start",
+    "deploy:build": "npm --prefix api ci --omit=dev && npm --prefix industria360 ci --include=dev && npm --prefix industria360 run build",
+    "deploy:start": "npm --prefix api run db:criar && npm --prefix api start"
   }
 }
