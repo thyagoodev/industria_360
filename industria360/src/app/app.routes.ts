@@ -52,6 +52,7 @@ export const routes: Routes = [
       { path: 'financeiro', title: t('Financeiro'), canActivate: [somenteAdmin], loadComponent: () => import('./pages/financeiro/financeiro.component').then(m => m.FinanceiroComponent) },
       { path: 'sugestoes', title: t('Sugestões'), loadComponent: () => import('./pages/sugestoes/sugestoes.component').then(m => m.SugestoesComponent) },
       { path: 'configuracoes', title: t('Configurações'), loadComponent: () => import('./pages/configuracoes/configuracoes.component').then(m => m.ConfiguracoesComponent) },
+      { path: 'quem-somos', title: t('Quem somos'), loadComponent: () => import('./pages/quem-somos/quem-somos.component').then(m => m.QuemSomosComponent) },
     ],
   },
   { path: '**', redirectTo: '' },

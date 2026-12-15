@@ -72,5 +72,8 @@ export class SidebarComponent {
       { rota: '/sugestoes', rotulo: 'Sugestões', icone: 'mensagem', contador: this.sugestoesNovas, tom: 'info' },
       { rota: '/configuracoes', rotulo: 'Configurações', icone: 'config' },
     ]},
+    { titulo: 'Sobre', itens: [
+      { rota: '/quem-somos', rotulo: 'Quem somos', icone: 'info' },
+    ]},
   ];
 }
